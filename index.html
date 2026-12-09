@@ -1,0 +1,4946 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>נקסוס גיימינג | פורטל המשחקים שלך</title>
+  <style>
+    :root {
+      --bg-dark: #0b0f19;
+      --bg-card: #131a2a;
+      --bg-card-hover: #1a243b;
+      --primary: #7c3aed;
+      --primary-hover: #6d28d9;
+      --accent: #06b6d4;
+      --neon-green: #22c55e;
+      --neon-pink: #ec4899;
+      --pizza-amber: #f59e0b;
+      --danger-red: #ef4444;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --border: rgba(148, 163, 184, 0.15);
+      --success: #10b981;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* סרגל ניווט */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(11, 15, 25, 0.9);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0.9rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: var(--text-main);
+      cursor: pointer;
+    }
+
+    .brand-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      display: grid;
+      place-items: center;
+      font-size: 1.1rem;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 0.35rem;
+      flex-wrap: wrap;
+    }
+
+    .nav-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--text-muted);
+      padding: 0.5rem 0.9rem;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .nav-btn:hover {
+      color: var(--text-main);
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .nav-btn.active {
+      color: #fff;
+      background: linear-gradient(135deg, var(--primary), #5b21b6);
+      border-color: rgba(167, 139, 250, 0.4);
+    }
+
+    /* תוכן מרכזי והחלפת עמודים */
+    main {
+      flex: 1;
+      max-width: 1140px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 2.25rem 1.25rem 3.5rem;
+    }
+
+    .page-view {
+      display: none;
+      animation: fadeIn 0.28s ease;
+    }
+
+    .page-view.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* באנר בית */
+    .hero {
+      background: radial-gradient(circle at top right, rgba(124, 58, 237, 0.28), transparent 55%),
+                  radial-gradient(circle at bottom left, rgba(6, 182, 212, 0.2), transparent 55%),
+                  var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 3rem 2rem;
+      text-align: center;
+      margin-bottom: 2.5rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 4.5vw, 3.1rem);
+      line-height: 1.2;
+      margin-bottom: 1rem;
+    }
+
+    .hero h1 span {
+      background: linear-gradient(90deg, #a78bfa, var(--accent));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      max-width: 660px;
+      margin: 0 auto 1.8rem;
+      color: var(--text-muted);
+      font-size: 1.08rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      justify-content: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 0.75rem 1.35rem;
+      border-radius: 10px;
+      font-size: 0.96rem;
+      font-weight: 700;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.15s ease, background 0.2s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.14);
+    }
+
+    /* כותרות וגריד */
+    .section-header {
+      margin-bottom: 1.75rem;
+    }
+
+    .section-header h2 {
+      font-size: 1.9rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 1.35rem;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.5rem;
+      transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .card:hover {
+      background: var(--bg-card-hover);
+      transform: translateY(-3px);
+      border-color: rgba(124, 58, 237, 0.45);
+    }
+
+    .card-icon {
+      font-size: 1.7rem;
+      margin-bottom: 0.75rem;
+      display: inline-block;
+    }
+
+    .card h3 {
+      font-size: 1.2rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .card p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+
+    .stat-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.25rem;
+      text-align: center;
+    }
+
+    .stat-num {
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    .stat-label {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    /* בחירת משחק פעיל בדף המשחקים */
+    .game-switcher {
+      display: flex;
+      gap: 0.7rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.25rem;
+    }
+
+    .switch-game-btn {
+      background: var(--bg-card);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      padding: 0.68rem 1.15rem;
+      border-radius: 12px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: all 0.2s ease;
+    }
+
+    .switch-game-btn:hover {
+      border-color: var(--accent);
+      background: var(--bg-card-hover);
+    }
+
+    .switch-game-btn.active {
+      background: linear-gradient(135deg, rgba(124, 58, 237, 0.35), rgba(6, 182, 212, 0.25));
+      border-color: var(--accent);
+      box-shadow: 0 0 18px rgba(6, 182, 212, 0.25);
+    }
+
+    /* אזור משחקים משולבים */
+    .game-stage-panel {
+      display: none;
+    }
+
+    .game-stage-panel.active {
+      display: block;
+    }
+
+    .gd-box {
+      background: var(--bg-card);
+      border: 1px solid rgba(6, 182, 212, 0.35);
+      border-radius: 18px;
+      padding: 1.4rem;
+      margin-bottom: 2.2rem;
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.35);
+    }
+
+    .gd-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 1rem;
+    }
+
+    .gd-title-group h3 {
+      font-size: 1.35rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .gd-title-group p {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    .gd-hud {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+    }
+
+    .hud-pill {
+      background: #0c1220;
+      border: 1px solid var(--border);
+      padding: 0.45rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .hud-pill span {
+      color: var(--accent);
+    }
+
+    .gd-canvas-wrap {
+      position: relative;
+      width: 100%;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      background: #070b14;
+      user-select: none;
+      touch-action: none;
+    }
+
+    canvas.game-canvas {
+      display: block;
+      width: 100%;
+      height: auto;
+      cursor: crosshair;
+    }
+
+    .gd-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(7, 11, 20, 0.84);
+      backdrop-filter: blur(4px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 1.25rem;
+      gap: 0.75rem;
+      z-index: 10;
+    }
+
+    .gd-overlay.hidden {
+      display: none !important;
+    }
+
+    .gd-overlay h4 {
+      font-size: 1.65rem;
+      color: #fff;
+    }
+
+    .gd-overlay p {
+      color: var(--text-muted);
+      max-width: 540px;
+      font-size: 0.95rem;
+    }
+
+    .gd-controls-hint {
+      margin-top: 0.75rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    /* עיצוב משחק הפסנתר */
+    .piano-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-bottom: 1rem;
+      padding: 0.75rem 1rem;
+      background: #0c1220;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+
+    .piano-mode-group {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .piano-mode-btn {
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      padding: 0.45rem 0.9rem;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .piano-mode-btn.active {
+      background: linear-gradient(135deg, #ec4899, #8b5cf6);
+      color: #fff;
+      border-color: rgba(244, 114, 182, 0.6);
+      box-shadow: 0 0 12px rgba(236, 72, 153, 0.35);
+    }
+
+    .piano-song-select {
+      width: auto;
+      padding: 0.42rem 0.75rem;
+      font-size: 0.88rem;
+      border-radius: 8px;
+      background: #131a2a;
+      color: var(--text-main);
+      border: 1px solid var(--border);
+    }
+
+    .piano-status-banner {
+      text-align: center;
+      padding: 0.65rem 1rem;
+      margin-bottom: 1rem;
+      border-radius: 10px;
+      background: linear-gradient(90deg, rgba(236, 72, 153, 0.14), rgba(124, 58, 237, 0.14));
+      border: 1px solid rgba(236, 72, 153, 0.35);
+      font-weight: 700;
+      font-size: 1rem;
+      color: #fbcfe8;
+    }
+
+    .piano-stage {
+      direction: ltr;
+      background: linear-gradient(180deg, #090d16 0%, #111827 100%);
+      border: 1px solid rgba(236, 72, 153, 0.35);
+      border-radius: 16px;
+      padding: 1.15rem 1rem 1.25rem;
+      overflow-x: auto;
+      user-select: none;
+      touch-action: manipulation;
+    }
+
+    .piano-keyboard {
+      position: relative;
+      display: flex;
+      width: 100%;
+      min-width: 620px;
+      height: 245px;
+      margin: 0 auto;
+    }
+
+    .piano-key-white {
+      flex: 1;
+      height: 100%;
+      background: linear-gradient(180deg, #f8fafc 0%, #e2e8f0 88%, #cbd5e1 100%);
+      border: 1px solid #475569;
+      border-radius: 0 0 10px 10px;
+      margin: 0 2px;
+      position: relative;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      align-items: center;
+      padding-bottom: 12px;
+      box-shadow: 0 6px 0 #64748b, 0 10px 18px rgba(0, 0, 0, 0.45);
+      transition: transform 0.06s ease, box-shadow 0.06s ease, background 0.1s ease;
+    }
+
+    .piano-key-white:active,
+    .piano-key-white.pressed {
+      transform: translateY(4px);
+      box-shadow: 0 2px 0 #475569, 0 4px 8px rgba(0, 0, 0, 0.4);
+      background: linear-gradient(180deg, #e0f2fe 0%, #bae6fd 100%);
+    }
+
+    .piano-key-white.target-next {
+      background: linear-gradient(180deg, #fdf2f8 0%, #f9a8d4 75%, #ec4899 100%);
+      box-shadow: 0 6px 0 #be185d, 0 0 24px rgba(236, 72, 153, 0.85);
+      border-color: #f472b6;
+    }
+
+    .piano-key-black {
+      position: absolute;
+      top: 0;
+      width: 6.2%;
+      height: 60%;
+      z-index: 5;
+      background: linear-gradient(180deg, #1e293b 0%, #090d16 88%, #020617 100%);
+      border: 1px solid #334155;
+      border-radius: 0 0 8px 8px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      align-items: center;
+      padding-bottom: 10px;
+      box-shadow: 0 5px 0 #020617, 0 8px 14px rgba(0, 0, 0, 0.65);
+      transition: transform 0.06s ease, box-shadow 0.06s ease, background 0.1s ease;
+    }
+
+    .piano-key-black:active,
+    .piano-key-black.pressed {
+      transform: translateY(4px);
+      box-shadow: 0 1px 0 #020617;
+      background: linear-gradient(180deg, #4c1d95 0%, #2e1065 100%);
+    }
+
+    .piano-key-black.target-next {
+      background: linear-gradient(180deg, #ec4899 0%, #9d174d 100%);
+      box-shadow: 0 5px 0 #831843, 0 0 22px rgba(236, 72, 153, 0.95);
+      border-color: #f9a8d4;
+    }
+
+    .key-note-label {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: #334155;
+      pointer-events: none;
+    }
+
+    .piano-key-black .key-note-label {
+      color: #cbd5e1;
+      font-size: 0.68rem;
+    }
+
+    .key-shortcut-badge {
+      margin-top: 4px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 4px;
+      background: rgba(15, 23, 42, 0.12);
+      color: #0f172a;
+      pointer-events: none;
+    }
+
+    .piano-key-black .key-shortcut-badge {
+      background: rgba(255, 255, 255, 0.14);
+      color: #f8fafc;
+      font-size: 0.65rem;
+      padding: 1px 4px;
+    }
+
+    /* פילטרים בדף משחקים */
+    .filters {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.5rem;
+    }
+
+    .filter-btn {
+      background: var(--bg-card);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      padding: 0.45rem 1rem;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      background: var(--accent);
+      color: #061018;
+      border-color: var(--accent);
+    }
+
+    .tag {
+      display: inline-block;
+      margin-top: 0.9rem;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      background: rgba(124, 58, 237, 0.2);
+      color: #c4b5fd;
+    }
+
+    .play-card-btn {
+      margin-top: 0.9rem;
+      display: inline-block;
+      background: rgba(6, 182, 212, 0.15);
+      color: var(--accent);
+      border: 1px solid rgba(6, 182, 212, 0.4);
+      padding: 0.4rem 0.9rem;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .play-card-btn:hover {
+      background: var(--accent);
+      color: #061018;
+    }
+
+    /* טופס צור קשר */
+    .contact-wrapper {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+      align-items: start;
+    }
+
+    .form-group {
+      margin-bottom: 1rem;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 0.35rem;
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+
+    input,
+    textarea,
+    select {
+      width: 100%;
+      padding: 0.7rem 0.85rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #0c1220;
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.95rem;
+    }
+
+    input:focus,
+    textarea:focus,
+    select:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    .form-msg {
+      margin-top: 0.85rem;
+      padding: 0.75rem 1rem;
+      border-radius: 10px;
+      background: rgba(16, 185, 129, 0.15);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      color: #6ee7b7;
+      display: none;
+      font-size: 0.92rem;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 1.25rem;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-container">
+      <div class="brand" onclick="navigateTo('home')">
+        <span class="brand-badge">🎮</span>
+        <span>נקסוס גיימינג</span>
+      </div>
+      <nav aria-label="ניווט ראשי">
+        <ul>
+          <li><button class="nav-btn active" data-page="home" onclick="navigateTo('home')">דף הבית</button></li>
+          <li><button class="nav-btn" data-page="services" onclick="navigateTo('services')">מה אנחנו מציעים</button></li>
+          <li><button class="nav-btn" data-page="games" onclick="navigateTo('games')">דף משחקים</button></li>
+          <li><button class="nav-btn" data-page="about" onclick="navigateTo('about')">אודות</button></li>
+          <li><button class="nav-btn" data-page="contact" onclick="navigateTo('contact')">צור קשר</button></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. דף הבית -->
+    <section id="home" class="page-view active">
+      <div class="hero">
+        <h1>העולם הבא של <span>המשחקים המקוונים</span></h1>
+        <p>
+          היכנסו לעולם מלא באקשן, מבוכים, מוזיקה, אתגרים וקהילה חיה. שחקו ישירות מהדפדפן, התחרו בטורנירים שבועיים וגלו כותרים חדשים בכל שבוע.
+        </p>
+        <div class="hero-actions">
+          <button class="btn btn-primary" style="background: #0284c7;" onclick="openGameDirectly('racing')">טורבו ניאון 🏎️</button>
+          <button class="btn btn-secondary" onclick="openGameDirectly('maze')">מבוך הסכנה 🔫</button>
+          <button class="btn btn-secondary" onclick="openGameDirectly('piano')">פסנתר הקסם 🎹</button>
+          <button class="btn btn-secondary" onclick="openGameDirectly('mouse')">בריחת העכבר 🐭</button>
+          <button class="btn btn-secondary" onclick="openGameDirectly('pizza')">זוללי הפיצה 🍕</button>
+          <button class="btn btn-secondary" onclick="openGameDirectly('space')">להבות החלל 🚀</button>
+          <button class="btn btn-secondary" onclick="openGameDirectly('gd')">גאומטרי דש 🔺</button>
+        </div>
+      </div>
+
+      <div class="stats-row">
+        <div class="stat-box">
+          <div class="stat-num">120+</div>
+          <div class="stat-label">משחקים זמינים</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">45K</div>
+          <div class="stat-label">שחקנים רשומים</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">99.9%</div>
+          <div class="stat-label">זמינות שרתים</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">24/7</div>
+          <div class="stat-label">טורנירים ואירועים</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. מה אנחנו מציעים -->
+    <section id="services" class="page-view">
+      <div class="section-header">
+        <h2>מה אנחנו מציעים</h2>
+        <p>כל מה שצריך לחוויית משחק חלקה, תחרותית ומהנה במקום אחד.</p>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <span class="card-icon">⚡</span>
+          <h3>משחק מיידי ללא הורדות</h3>
+          <p>טעינה מהירה וביצועים יציבים במחשב ובנייד, כך שתוכלו להיכנס למשחק תוך שניות.</p>
+        </div>
+        <div class="card">
+          <span class="card-icon">🏆</span>
+          <h3>טורנירים ודירוגים</h3>
+          <p>טבלאות שיאים בזמן אמת, אתגרים עונתיים והישגים מיוחדים לשחקנים המובילים.</p>
+        </div>
+        <div class="card">
+          <span class="card-icon">🛡️</span>
+          <h3>שרתים מאובטחים ומהירים</h3>
+          <p>תשתית יציבה עם השהיה נמוכה והגנה מפני רמאויות כדי לשמור על משחק הוגן לכולם.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. דף משחקים + טורבו ניאון (מרוץ מכוניות) + מבוך הסכנה + פסנתר הקסם + בריחת העכבר + זוללי הפיצה + להבות החלל + גאומטרי דש -->
+    <section id="games" class="page-view">
+      <div class="section-header">
+        <h2>דף משחקים</h2>
+        <p>בחרו משחק פעיל למעלה או סננו את קטלוג המשחקים לפי קטגוריה.</p>
+      </div>
+
+      <!-- בחירה בין המשחקים המשולבים -->
+      <div class="game-switcher" id="game-arena-anchor">
+        <button class="switch-game-btn active" id="tab-btn-racing" onclick="selectActiveGame('racing')">
+          <span>🏎️</span> טורבו ניאון (Car Racing)
+        </button>
+        <button class="switch-game-btn" id="tab-btn-maze" onclick="selectActiveGame('maze')">
+          <span>🔫</span> מבוך הסכנה (Danger Maze)
+        </button>
+        <button class="switch-game-btn" id="tab-btn-piano" onclick="selectActiveGame('piano')">
+          <span>🎹</span> פסנתר הקסם (Magic Piano)
+        </button>
+        <button class="switch-game-btn" id="tab-btn-mouse" onclick="selectActiveGame('mouse')">
+          <span>🐭</span> בריחת העכבר (Mouse Escape)
+        </button>
+        <button class="switch-game-btn" id="tab-btn-pizza" onclick="selectActiveGame('pizza')">
+          <span>🍕</span> זוללי הפיצה (Pizza Feast)
+        </button>
+        <button class="switch-game-btn" id="tab-btn-space" onclick="selectActiveGame('space')">
+          <span>🚀</span> להבות החלל (Space Shooter)
+        </button>
+        <button class="switch-game-btn" id="tab-btn-gd" onclick="selectActiveGame('gd')">
+          <span>🔺</span> גאומטרי דש (Geometry Dash)
+        </button>
+      </div>
+
+      <!-- פאנל ראשי: טורבו ניאון (משחק תחרות מכוניות) -->
+      <div id="panel-racing" class="game-stage-panel active">
+        <div class="gd-box" style="border-color: rgba(6, 182, 212, 0.65);">
+          <div class="gd-top">
+            <div class="gd-title-group">
+              <h3><span>🏎️</span> טורבו ניאון — תחרות מכוניות</h3>
+              <p>התחרו במסלול לילה תחרותי, עקפו מכוניות יריב, אספו מטבעות ניטרו ושימו לב לפער הזמן מול המוביל!</p>
+            </div>
+            <div class="gd-hud">
+              <div class="hud-pill">מיקום: <span id="rc-rank">1 / 5</span></div>
+              <div class="hud-pill">מהירות: <span id="rc-speed">180</span> קמ"ש</div>
+              <div class="hud-pill">ניקוד: <span id="rc-score">0</span></div>
+              <div class="hud-pill">שיא: <span id="rc-best">0</span></div>
+              <button class="btn btn-secondary" style="padding: 0.45rem 0.9rem; font-size: 0.88rem;" onclick="resetRacingGame()">איפוס</button>
+            </div>
+          </div>
+
+          <div class="gd-canvas-wrap" id="rc-wrap">
+            <canvas id="rc-canvas" class="game-canvas" width="900" height="450"></canvas>
+            <div class="gd-overlay" id="rc-overlay">
+              <h4 id="rc-overlay-title">מוכנים לזינוק על קו הזינוק?</h4>
+              <p id="rc-overlay-desc">
+                עברו בין 4 הנתיבים בעזרת <strong>חצים ← → / A, D</strong> או <strong>לחיצה/גרירה על המסלול</strong>. החזיקו <strong>חץ למעלה / W / Space</strong> להפעלת ניטרו טורבו, עקפו יריבים ואספו מטבעות ⚡!
+              </p>
+              <button class="btn btn-primary" style="background: #0284c7;" id="rc-start-btn" onclick="startRacingGame()">התחל מרוץ</button>
+            </div>
+          </div>
+
+          <div class="gd-controls-hint">
+            <span>החלפת נתיב: <strong>חצים ← → / A, D / קליק על נתיב</strong> | ניטרו טורבו: <strong>↑ / W / Space</strong></span>
+            <span>עקיפת מכונית (+25) • מטבע טורבו ⚡ (+15 + ניטרו) • התנגשות עוצרת ניטרו</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- פאנל: מבוך הסכנה (Danger Maze Shooter) -->
+      <div id="panel-maze" class="game-stage-panel">
+        <div class="gd-box" style="border-color: rgba(239, 68, 68, 0.6);">
+          <div class="gd-top">
+            <div class="gd-title-group">
+              <h3><span>🔫</span> מבוך הסכנה (Danger Maze)</h3>
+              <p>הסתובבו במבוך, ירו וחסלו את כל השומרים החמושים כדי לפתוח את שער היציאה 🚪 ולעבור שלב!</p>
+            </div>
+            <div class="gd-hud">
+              <div class="hud-pill">חיים: <span id="mz-lives">❤️❤️❤️</span></div>
+              <div class="hud-pill">שלב: <span id="mz-level">1</span></div>
+              <div class="hud-pill">אויבים נותרו: <span id="mz-enemies-left" style="color: #f87171;">0</span></div>
+              <div class="hud-pill">ניקוד: <span id="mz-score">0</span></div>
+              <div class="hud-pill">שיא: <span id="mz-best">0</span></div>
+              <button class="btn btn-secondary" style="padding: 0.45rem 0.9rem; font-size: 0.88rem;" onclick="resetMazeGame()">איפוס</button>
+            </div>
+          </div>
+
+          <div class="gd-canvas-wrap" id="mz-wrap">
+            <canvas id="mz-canvas" class="game-canvas" width="900" height="460"></canvas>
+            <div class="gd-overlay" id="mz-overlay">
+              <h4 id="mz-overlay-title">מוכנים לפרוץ את מבוך הסכנה?</h4>
+              <p id="mz-overlay-desc">
+                נווטו במבוך בעזרת מקשי החצים (↑ ↓ ← →) או W / A / S / D. כוונו וירו בעזרת העכבר (או לחצו על Space לירי לכיוון התנועה). חסלו את כל האנשים החמושים כדי לפתוח את שער היציאה הירוק 🚪!
+              </p>
+              <button class="btn btn-primary" style="background: #dc2626;" id="mz-start-btn" onclick="startMazeGame()">התחל משימה</button>
+            </div>
+          </div>
+
+          <div class="gd-controls-hint">
+            <span>תנועה: <strong>חצים / W, A, S, D</strong> | כיוון וירי: <strong>הזזת עכבר + קליק</strong> או <strong>Space</strong></span>
+            <span>חסלו את כל השומרים (👿) כדי לפתוח את השער (🚪) • אספו ❤️ לבריאות ו-⚡ לירי מהיר</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- פאנל: פסנתר הקסם -->
+      <div id="panel-piano" class="game-stage-panel">
+        <div class="gd-box" style="border-color: rgba(236, 72, 153, 0.55);">
+          <div class="gd-top">
+            <div class="gd-title-group">
+              <h3><span>🎹</span> פסנתר הקסם (Magic Piano)</h3>
+              <p>נגנו בחופשיות או עקבו אחרי הקלידים המוארים כדי לנגן מנגינות מוכרות ולצבור נקודות!</p>
+            </div>
+            <div class="gd-hud">
+              <div class="hud-pill">רצף: <span id="pn-streak">0</span></div>
+              <div class="hud-pill">ניקוד: <span id="pn-score">0</span></div>
+              <div class="hud-pill">שיא: <span id="pn-best">0</span></div>
+              <button class="btn btn-secondary" style="padding: 0.45rem 0.9rem; font-size: 0.88rem;" onclick="resetPianoGame()">איפוס</button>
+            </div>
+          </div>
+
+          <div class="piano-toolbar">
+            <div class="piano-mode-group">
+              <button class="piano-mode-btn active" id="pn-mode-song" onclick="setPianoMode('song')">🎵 מצב מנגינה (אתגר)</button>
+              <button class="piano-mode-btn" id="pn-mode-free" onclick="setPianoMode('free')">🎶 נגינה חופשית</button>
+            </div>
+
+            <div class="piano-mode-group" id="pn-song-controls">
+              <label for="pn-song-select" style="margin: 0; font-size: 0.88rem; color: var(--text-muted);">בחרו שיר:</label>
+              <select id="pn-song-select" class="piano-song-select" onchange="changePianoSong()">
+                <option value="twinkle">✨ יונתן הקטן / כוכב קטן</option>
+                <option value="happy">🎂 יום הולדת שמח</option>
+                <option value="ode">🎻 האודה לשמחה (בטהובן)</option>
+                <option value="jingle">🔔 ג'ינגל בלס</option>
+              </select>
+              <button class="btn btn-secondary" style="padding: 0.42rem 0.85rem; font-size: 0.85rem;" onclick="playSongPreview()">🔊 השמע דוגמה</button>
+            </div>
+          </div>
+
+          <div class="piano-status-banner" id="pn-status">
+            לחצו על הקליד המואר בוורוד כדי להתחיל לנגן את המנגינה!
+          </div>
+
+          <div class="piano-stage">
+            <div class="piano-keyboard" id="piano-keyboard"></div>
+          </div>
+
+          <div class="gd-controls-hint">
+            <span>שליטה: <strong>לחיצה בעכבר / מגע</strong> או <strong>מקלדת (A S D F G H J K L)</strong> לקלידים הלבנים ו-<strong>(W E T Y U O)</strong> לשחורים</span>
+            <span>הקשה נכונה ברצף מכפילה את הניקוד!</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- פאנל: בריחת העכבר -->
+      <div id="panel-mouse" class="game-stage-panel">
+        <div class="gd-box" style="border-color: rgba(34, 197, 94, 0.5);">
+          <div class="gd-top">
+            <div class="gd-title-group">
+              <h3><span>🐭</span> בריחת העכבר (Mouse Escape)</h3>
+              <p>הובילו את העכבר בזירה, אספו גבינות 🧀 ובונוסים – וברחו מהחתולים הרעבים 🐱 וממלכודות 🪤!</p>
+            </div>
+            <div class="gd-hud">
+              <div class="hud-pill">חיים: <span id="ms-lives">❤️❤️❤️</span></div>
+              <div class="hud-pill">שלב: <span id="ms-level">1</span></div>
+              <div class="hud-pill">ניקוד: <span id="ms-score">0</span></div>
+              <div class="hud-pill">שיא: <span id="ms-best">0</span></div>
+              <button class="btn btn-secondary" style="padding: 0.45rem 0.9rem; font-size: 0.88rem;" onclick="resetMouseGame()">איפוס</button>
+            </div>
+          </div>
+
+          <div class="gd-canvas-wrap" id="ms-wrap">
+            <canvas id="ms-canvas" class="game-canvas" width="900" height="440"></canvas>
+            <div class="gd-overlay" id="ms-overlay">
+              <h4 id="ms-overlay-title">מוכנים לברוח מהחתול?</h4>
+              <p id="ms-overlay-desc">הזיזו את העכבר בעזרת מקשי החצים (↑ ↓ ← →) או W / A / S / D, או גררו/לחצו עם העכבר/מגע. אספו 🧀 גבינות (+10), 👑 גבינת זהב (+50) ו-🌶️ טורבו, והתרחקו מ-🐱 החתולים!</p>
+              <button class="btn btn-primary" style="background: #16a34a;" id="ms-start-btn" onclick="startMouseGame()">התחל לברוח</button>
+            </div>
+          </div>
+
+          <div class="gd-controls-hint">
+            <span>מקשים: <strong>חצים / W, A, S, D</strong> לתנועה | <strong>עכבר / מגע</strong> להובלת העכבר</span>
+            <span>🧀 גבינה (+10) • 👑 זהב (+50) • 🌶️ טורבו • 🐱 חתול / 🪤 מלכודת (-1 ❤️)</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- פאנל: זוללי הפיצה -->
+      <div id="panel-pizza" class="game-stage-panel">
+        <div class="gd-box" style="border-color: rgba(245, 158, 11, 0.5);">
+          <div class="gd-top">
+            <div class="gd-title-group">
+              <h3><span>🍕</span> זוללי הפיצה (Pizza Feast)</h3>
+              <p>הזיזו את הדמות הרעבה ותפסו משולשי פיצה, פיצות זהב וצ'ילי טורבו – והיזהרו מפצצות 💣!</p>
+            </div>
+            <div class="gd-hud">
+              <div class="hud-pill">חיים: <span id="pz-lives">❤️❤️❤️</span></div>
+              <div class="hud-pill">קומבו: <span id="pz-combo">x1</span></div>
+              <div class="hud-pill">ניקוד: <span id="pz-score">0</span></div>
+              <div class="hud-pill">שיא: <span id="pz-best">0</span></div>
+              <button class="btn btn-secondary" style="padding: 0.45rem 0.9rem; font-size: 0.88rem;" onclick="resetPizzaGame()">איפוס</button>
+            </div>
+          </div>
+
+          <div class="gd-canvas-wrap" id="pz-wrap">
+            <canvas id="pz-canvas" class="game-canvas" width="900" height="440"></canvas>
+            <div class="gd-overlay" id="pz-overlay">
+              <h4 id="pz-overlay-title">מוכנים למשתת פיצה?</h4>
+              <p id="pz-overlay-desc">הזיזו בעזרת החצים (← →) או A / D, או גררו עם העכבר/מגע. תפסו 🍕 (+10), 👑 פיצה מלכותית (+50) ו-🌶️ טורבו, והתחמקו מ-💣 פצצות!</p>
+              <button class="btn btn-primary" style="background: #d97706;" id="pz-start-btn" onclick="startPizzaGame()">התחל לאכול פיצה</button>
+            </div>
+          </div>
+
+          <div class="gd-controls-hint">
+            <span>מקשים: <strong>חצים ← → / A, D</strong> לתנועה | <strong>עכבר / מגע</strong> להזזה מהירה</span>
+            <span>🍕 רגילה (+10) • 👑 זהב (+50) • 🌶️ טורבו • 💣 פצצה (-1 ❤️)</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- פאנל: להבות החלל -->
+      <div id="panel-space" class="game-stage-panel">
+        <div class="gd-box" style="border-color: rgba(124, 58, 237, 0.5);">
+          <div class="gd-top">
+            <div class="gd-title-group">
+              <h3><span>🚀</span> להבות החלל (Space Shooter)</h3>
+              <p>הטיסו את חללית הקרב, השמידו גלי חלליות אויב ואספו שדרוגי ירי ומגן!</p>
+            </div>
+            <div class="gd-hud">
+              <div class="hud-pill">חיים: <span id="sp-lives">❤️❤️❤️</span></div>
+              <div class="hud-pill">שלב: <span id="sp-wave">1</span></div>
+              <div class="hud-pill">ניקוד: <span id="sp-score">0</span></div>
+              <div class="hud-pill">שיא: <span id="sp-best">0</span></div>
+              <button class="btn btn-secondary" style="padding: 0.45rem 0.9rem; font-size: 0.88rem;" onclick="resetSpaceGame()">איפוס</button>
+            </div>
+          </div>
+
+          <div class="gd-canvas-wrap" id="sp-wrap">
+            <canvas id="sp-canvas" class="game-canvas" width="900" height="440"></canvas>
+            <div class="gd-overlay" id="sp-overlay">
+              <h4 id="sp-overlay-title">מוכנים להמראה לגלקסיה?</h4>
+              <p id="sp-overlay-desc">הזיזו את החללית בעזרת החצים (← →) או A / D, וירו בעזרת מקש Space. אפשר גם להזיז עם העכבר/מגע!</p>
+              <button class="btn btn-primary" id="sp-start-btn" onclick="startSpaceGame()">התחל קרב חלל</button>
+            </div>
+          </div>
+
+          <div class="gd-controls-hint">
+            <span>מקשים: <strong>חצים ← → / A, D</strong> לתנועה | <strong>Space</strong> לירי | <strong>עכבר/מגע</strong> להזזה וירי אוטומטי</span>
+            <span>אספו קפסולות ⚡ לירי משולש ו-🛡️ למגן אנרגיה</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- פאנל: גאומטרי דש -->
+      <div id="panel-gd" class="game-stage-panel">
+        <div class="gd-box">
+          <div class="gd-top">
+            <div class="gd-title-group">
+              <h3><span>🔺</span> גאומטרי דש (Geometry Dash)</h3>
+              <p>דלגו מעל דוקרנים וחסמים בקצב עולה – אל תיגעו במכשולים!</p>
+            </div>
+            <div class="gd-hud">
+              <div class="hud-pill">ניקוד: <span id="gd-score">0</span></div>
+              <div class="hud-pill">שיא: <span id="gd-best">0</span></div>
+              <button class="btn btn-secondary" style="padding: 0.45rem 0.9rem; font-size: 0.88rem;" onclick="resetGame()">איפוס</button>
+            </div>
+          </div>
+
+          <div class="gd-canvas-wrap" id="gd-wrap">
+            <canvas id="gd-canvas" class="game-canvas" width="900" height="320"></canvas>
+            <div class="gd-overlay" id="gd-overlay">
+              <h4 id="gd-overlay-title">מוכנים לקפיצה?</h4>
+              <p id="gd-overlay-desc">לחצו על הכפתור, הקישו על Space / חץ למעלה, או לחצו על המסך לקפיצה.</p>
+              <button class="btn btn-primary" id="gd-start-btn" onclick="startGame()">התחל משחק</button>
+            </div>
+          </div>
+
+          <div class="gd-controls-hint">
+            <span>מקשים: <strong>Space</strong> / <strong>↑</strong> / <strong>קליק</strong> / <strong>מגע</strong> לקפיצה</span>
+            <span>המהירות עולה בהדרגה ככל שהניקוד גדל</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- פילטרים וקטלוג משחקים -->
+      <div class="filters">
+        <button class="filter-btn active" onclick="filterGames('all', this)">הכול</button>
+        <button class="filter-btn" onclick="filterGames('racing', this)">מרוצים</button>
+        <button class="filter-btn" onclick="filterGames('action', this)">אקשן</button>
+        <button class="filter-btn" onclick="filterGames('music', this)">מוזיקה</button>
+        <button class="filter-btn" onclick="filterGames('arcade', this)">ארקייד</button>
+        <button class="filter-btn" onclick="filterGames('strategy', this)">אסטרטגיה</button>
+        <button class="filter-btn" onclick="filterGames('puzzle', this)">פאזל</button>
+      </div>
+
+      <div class="grid-3" id="games-grid">
+        <div class="card game-item" data-category="racing">
+          <span class="card-icon">🏎️</span>
+          <h3>טורבו ניאון (משוחק למעלה)</h3>
+          <p>תחרות מכוניות מהירה במסלול 4 נתיבים עם ניטרו טורבו, עקיפות יריבים ומטבעות אנרגיה.</p>
+          <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem;">
+            <span class="tag">מרוצים</span>
+            <button class="play-card-btn" onclick="selectActiveGame('racing', true)">שחק עכשיו</button>
+          </div>
+        </div>
+        <div class="card game-item" data-category="action">
+          <span class="card-icon">🔫</span>
+          <h3>מבוך הסכנה (משוחק למעלה)</h3>
+          <p>פרצו לתוך מבוך שמור, ירו וחסלו את כל האנשים החמושים כדי לפתוח את שער היציאה ולעבור שלב.</p>
+          <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem;">
+            <span class="tag">אקשן</span>
+            <button class="play-card-btn" onclick="selectActiveGame('maze', true)">שחק עכשיו</button>
+          </div>
+        </div>
+        <div class="card game-item" data-category="music">
+          <span class="card-icon">🎹</span>
+          <h3>פסנתר הקסם (משוחק למעלה)</h3>
+          <p>נגנו מנגינות מוכרות לפי הקלידים המוארים או חברו יצירות משלכם עם צליל פסנתר אמיתי.</p>
+          <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem;">
+            <span class="tag">מוזיקה</span>
+            <button class="play-card-btn" onclick="selectActiveGame('piano', true)">שחק עכשיו</button>
+          </div>
+        </div>
+        <div class="card game-item" data-category="arcade">
+          <span class="card-icon">🐭</span>
+          <h3>בריחת העכבר (משוחק למעלה)</h3>
+          <p>אספו גבינות ובונוסי מהירות בזירה תוססת תוך התחמקות מחתולים רודפים ומלכודות.</p>
+          <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem;">
+            <span class="tag">ארקייד</span>
+            <button class="play-card-btn" onclick="selectActiveGame('mouse', true)">שחק עכשיו</button>
+          </div>
+        </div>
+        <div class="card game-item" data-category="arcade">
+          <span class="card-icon">🍕</span>
+          <h3>זוללי הפיצה (משוחק למעלה)</h3>
+          <p>תפסו משולשי פיצה נופלים, אספו פיצות זהב וצ'ילי טורבו, והתחמקו מפצצות מסוכנות.</p>
+          <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem;">
+            <span class="tag">ארקייד</span>
+            <button class="play-card-btn" onclick="selectActiveGame('pizza', true)">שחק עכשיו</button>
+          </div>
+        </div>
+        <div class="card game-item" data-category="action">
+          <span class="card-icon">🚀</span>
+          <h3>להבות החלל (משוחק למעלה)</h3>
+          <p>קרבות חלל מהירים נגד גלי אויבים, אסטרואידים ושדרוגי נשק בגלקסיה מתרחבת.</p>
+          <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem;">
+            <span class="tag">אקשן</span>
+            <button class="play-card-btn" onclick="selectActiveGame('space', true)">שחק עכשיו</button>
+          </div>
+        </div>
+        <div class="card game-item" data-category="action">
+          <span class="card-icon">🔺</span>
+          <h3>גאומטרי דש (משוחק למעלה)</h3>
+          <p>משחק קצב וקפיצות מדויקות מעל דוקרנים ומכשולים במסלול נאון מתגלגל.</p>
+          <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem;">
+            <span class="tag">אקשן</span>
+            <button class="play-card-btn" onclick="selectActiveGame('gd', true)">שחק עכשיו</button>
+          </div>
+        </div>
+        <div class="card game-item" data-category="strategy">
+          <span class="card-icon">🏰</span>
+          <h3>ממלכות הברזל</h3>
+          <p>בנו בסיסים, נהלו משאבים והובילו צבאות בקרבות טקטיים בזמן אמת.</p>
+          <span class="tag">אסטרטגיה</span>
+        </div>
+        <div class="card game-item" data-category="puzzle">
+          <span class="card-icon">🧩</span>
+          <h3>צופן המימד</h3>
+          <p>חידות היגיון ומרחב מתוחכמות שהופכות קשות יותר משלב לשלב.</p>
+          <span class="tag">פאזל</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. אודות -->
+    <section id="about" class="page-view">
+      <div class="section-header">
+        <h2>אודות נקסוס גיימינג</h2>
+        <p>הסיפור שלנו והחזון שעומד מאחורי הפלטפורמה.</p>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <h3>הסיפור שלנו</h3>
+          <p>הקמנו את נקסוס גיימינג מתוך אהבה למשחקים ולרצון ליצור בית חם, נגיש ומהיר לשחקנים מכל הרמות.</p>
+        </div>
+        <div class="card">
+          <h3>החזון שלנו</h3>
+          <p>להנגיש חוויית גיימינג איכותית בכל מכשיר, בלי מסכים מסורבלים ובלי פשרות על חוויית המשתמש.</p>
+        </div>
+        <div class="card">
+          <h3>הקהילה שלנו</h3>
+          <p>אנו מאמינים בקהילה תומכת, ספורטיבית ומכבדת – עם אירועים קהילתיים והקשבה מתמדת לפידבק שלכם.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. צור קשר -->
+    <section id="contact" class="page-view">
+      <div class="section-header">
+        <h2>צור קשר</h2>
+        <p>יש לכם שאלה, הצעה למשחק חדש או בעיה טכנית? נשמח לשמוע מכם.</p>
+      </div>
+
+      <div class="contact-wrapper">
+        <form class="card" onsubmit="handleContactSubmit(event)">
+          <div class="form-group">
+            <label for="name">שם מלא</label>
+            <input id="name" type="text" required placeholder="הכניסו את שמכם" />
+          </div>
+          <div class="form-group">
+            <label for="email">כתובת אימייל</label>
+            <input id="email" type="email" required placeholder="name@example.com" />
+          </div>
+          <div class="form-group">
+            <label for="topic">נושא הפנייה</label>
+            <select id="topic">
+              <option value="general">שאלה כללית</option>
+              <option value="suggestion">הצעה למשחק או פיצ'ר</option>
+              <option value="support">תמיכה טכנית</option>
+              <option value="business">שיתוף פעולה</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="message">הודעה</label>
+            <textarea id="message" required placeholder="כתבו כאן את ההודעה שלכם..."></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary">שליחת הודעה</button>
+          <div id="form-success" class="form-msg">
+            ההודעה נשלחה בהצלחה! נחזור אליכם בהקדם.
+          </div>
+        </form>
+
+        <div class="card">
+          <h3>פרטי התקשרות</h3>
+          <p style="margin-top: 0.5rem;"><strong>אימייל:</strong> support@nexusgaming.example</p>
+          <p style="margin-top: 0.5rem;"><strong>שעות פעילות:</strong> ראשון–חמישי, 09:00–21:00</p>
+          <p style="margin-top: 0.5rem;"><strong>זמן מענה ממוצע:</strong> עד יום עסקים אחד</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    © 2026 נקסוס גיימינג – כל הזכויות שמורות.
+  </footer>
+
+  <script>
+    /* עזר בטוח ל-localStorage */
+    function safeGetStorage(key) {
+      try {
+        return Number(localStorage.getItem(key) || 0);
+      } catch (e) {
+        return 0;
+      }
+    }
+
+    function safeSetStorage(key, val) {
+      try {
+        localStorage.setItem(key, String(val));
+      } catch (e) {
+        /* מתעלם אם האחסון חסום */
+      }
+    }
+
+    let activeGameTab = 'racing';
+    let rcPointerDown = false;
+
+    const keys = {
+      left: false,
+      right: false,
+      up: false,
+      down: false,
+      shoot: false
+    };
+
+    /* ==========================================================
+       משחק חדש: טורבו ניאון — תחרות מכוניות (Car Racing)
+       ========================================================== */
+    const rcCanvas = document.getElementById('rc-canvas');
+    const rcCtx = rcCanvas.getContext('2d');
+    const rcRankEl = document.getElementById('rc-rank');
+    const rcSpeedEl = document.getElementById('rc-speed');
+    const rcScoreEl = document.getElementById('rc-score');
+    const rcBestEl = document.getElementById('rc-best');
+    const rcOverlayEl = document.getElementById('rc-overlay');
+    const rcOverlayTitleEl = document.getElementById('rc-overlay-title');
+    const rcOverlayDescEl = document.getElementById('rc-overlay-desc');
+    const rcStartBtnEl = document.getElementById('rc-start-btn');
+
+    let rcBestScore = safeGetStorage('nexus_racing_best');
+    rcBestEl.textContent = rcBestScore;
+
+    const ROAD_LEFT = 220;
+    const ROAD_WIDTH = 460;
+    const LANE_COUNT = 4;
+    const LANE_WIDTH = ROAD_WIDTH / LANE_COUNT;
+
+    function getLaneCenterX(laneIndex) {
+      const clamped = Math.max(0, Math.min(LANE_COUNT - 1, laneIndex));
+      return ROAD_LEFT + (clamped + 0.5) * LANE_WIDTH;
+    }
+
+    const RIVAL_COLORS = [
+      { body: '#ef4444', trim: '#fecaca', label: 'אדום' },
+      { body: '#f59e0b', trim: '#fef08a', label: 'זהב' },
+      { body: '#ec4899', trim: '#fbcfe8', label: 'ורוד' },
+      { body: '#a855f7', trim: '#e9d5ff', label: 'סגול' }
+    ];
+
+    const rcState = {
+      running: false,
+      gameOver: false,
+      score: 0,
+      distance: 0,
+      roadScroll: 0,
+      nitro: 100,
+      turboActive: false,
+      spawnTimer: 25,
+      coinTimer: 45,
+      player: {
+        lane: 1,
+        x: getLaneCenterX(1),
+        y: 358,
+        w: 48,
+        h: 82,
+        tilt: 0,
+        invulnTimer: 0
+      },
+      rivals: [],
+      coins: [],
+      particles: [],
+      popups: []
+    };
+
+    function updateRacingHud() {
+      rcScoreEl.textContent = rcState.score;
+      const baseKmh = 165 + Math.min(85, Math.floor(rcState.distance / 450));
+      const actualKmh = rcState.turboActive ? baseKmh + 65 : baseKmh;
+      rcSpeedEl.textContent = actualKmh;
+
+      const aheadCount = rcState.rivals.filter((r) => r.y < rcState.player.y && r.y > -120).length;
+      const rank = Math.min(5, 1 + aheadCount);
+      rcRankEl.textContent = `${rank} / 5`;
+    }
+
+    function showRacingOverlay(title, desc, btnText = 'התחל מרוץ') {
+      rcOverlayTitleEl.textContent = title;
+      rcOverlayDescEl.textContent = desc;
+      rcStartBtnEl.textContent = btnText;
+      rcOverlayEl.classList.remove('hidden');
+    }
+
+    function hideRacingOverlay() {
+      rcOverlayEl.classList.add('hidden');
+    }
+
+    function setRacingLaneFromX(canvasX) {
+      if (canvasX < ROAD_LEFT) {
+        rcState.player.lane = 0;
+        return;
+      }
+      if (canvasX > ROAD_LEFT + ROAD_WIDTH) {
+        rcState.player.lane = LANE_COUNT - 1;
+        return;
+      }
+      const lane = Math.floor((canvasX - ROAD_LEFT) / LANE_WIDTH);
+      rcState.player.lane = Math.max(0, Math.min(LANE_COUNT - 1, lane));
+    }
+
+    function shiftRacingLane(delta) {
+      if (!rcState.running) return;
+      const nextLane = Math.max(0, Math.min(LANE_COUNT - 1, rcState.player.lane + delta));
+      if (nextLane !== rcState.player.lane) {
+        rcState.player.lane = nextLane;
+        rcState.player.tilt = delta * 0.14;
+      }
+    }
+
+    function spawnRacingParticles(x, y, color, count = 14) {
+      for (let i = 0; i < count; i++) {
+        const ang = Math.random() * Math.PI * 2;
+        const spd = Math.random() * 4.2 + 1;
+        rcState.particles.push({
+          x,
+          y,
+          vx: Math.cos(ang) * spd,
+          vy: Math.sin(ang) * spd,
+          size: Math.random() * 4.5 + 2,
+          alpha: 1,
+          color
+        });
+      }
+    }
+
+    function spawnRacingPopup(x, y, text, color) {
+      rcState.popups.push({
+        x,
+        y,
+        text,
+        color,
+        alpha: 1
+      });
+    }
+
+    function spawnRacingRival() {
+      const lane = Math.floor(Math.random() * LANE_COUNT);
+      const x = getLaneCenterX(lane);
+
+      /* מניעת חסימה מיידית של כל הנתיבים או הופעה צמודה מדי למכונית קיימת */
+      const tooClose = rcState.rivals.some(
+        (r) => Math.abs(r.x - x) < 20 && r.y < 85
+      );
+      if (tooClose) return;
+
+      const palette = RIVAL_COLORS[Math.floor(Math.random() * RIVAL_COLORS.length)];
+      const speedFactor = 0.72 + Math.random() * 0.42;
+
+      rcState.rivals.push({
+        lane,
+        x,
+        y: -100,
+        w: 48,
+        h: 82,
+        speedFactor,
+        passed: false,
+        color: palette.body,
+        trim: palette.trim
+      });
+    }
+
+    function spawnRacingCoin() {
+      const lane = Math.floor(Math.random() * LANE_COUNT);
+      const x = getLaneCenterX(lane);
+      const blocked = rcState.rivals.some((r) => Math.abs(r.x - x) < 25 && r.y < 60);
+      if (blocked) return;
+
+      rcState.coins.push({
+        lane,
+        x,
+        y: -30,
+        r: 15,
+        pulse: Math.random() * Math.PI * 2
+      });
+    }
+
+    function resetRacingGame() {
+      rcState.running = false;
+      rcState.gameOver = false;
+      rcState.score = 0;
+      rcState.distance = 0;
+      rcState.roadScroll = 0;
+      rcState.nitro = 100;
+      rcState.turboActive = false;
+      rcState.spawnTimer = 25;
+      rcState.coinTimer = 45;
+      rcState.player.lane = 1;
+      rcState.player.x = getLaneCenterX(1);
+      rcState.player.y = 358;
+      rcState.player.tilt = 0;
+      rcState.player.invulnTimer = 0;
+      rcState.rivals = [];
+      rcState.coins = [];
+      rcState.particles = [];
+      rcState.popups = [];
+      updateRacingHud();
+      showRacingOverlay(
+        'מוכנים לזינוק על קו הזינוק?',
+        'עברו בין 4 הנתיבים בעזרת חצים ← → / A, D או לחיצה/גרירה על המסלול. החזיקו חץ למעלה / W / Space להפעלת ניטרו טורבו, עקפו יריבים ואספו מטבעות ⚡!',
+        'התחל מרוץ'
+      );
+      drawRacingScene();
+    }
+
+    function startRacingGame() {
+      if (rcState.gameOver) {
+        rcState.score = 0;
+        rcState.distance = 0;
+        rcState.nitro = 100;
+        rcState.turboActive = false;
+        rcState.spawnTimer = 20;
+        rcState.coinTimer = 35;
+        rcState.player.lane = 1;
+        rcState.player.x = getLaneCenterX(1);
+        rcState.player.y = 358;
+        rcState.player.tilt = 0;
+        rcState.player.invulnTimer = 0;
+        rcState.rivals = [];
+        rcState.coins = [];
+        rcState.particles = [];
+        rcState.popups = [];
+      }
+      rcState.gameOver = false;
+      rcState.running = true;
+      updateRacingHud();
+      hideRacingOverlay();
+    }
+
+    function finishRacingGame() {
+      rcState.running = false;
+      rcState.gameOver = true;
+      rcState.turboActive = false;
+      spawnRacingParticles(rcState.player.x, rcState.player.y, '#38bdf8', 24);
+      if (rcState.score > rcBestScore) {
+        rcBestScore = rcState.score;
+        safeSetStorage('nexus_racing_best', rcBestScore);
+        rcBestEl.textContent = rcBestScore;
+      }
+      showRacingOverlay(
+        'המרוץ הסתיים בהתנגשות!',
+        `צברתם ${rcState.score} נקודות ועברתם ${Math.floor(rcState.distance / 10)} מטר | שיא אישי: ${rcBestScore}`,
+        'התחרו שוב'
+      );
+    }
+
+    function updateRacingGame() {
+      for (const pt of rcState.particles) {
+        pt.x += pt.vx;
+        pt.y += pt.vy;
+        pt.alpha -= 0.032;
+      }
+      rcState.particles = rcState.particles.filter((pt) => pt.alpha > 0);
+
+      for (const pop of rcState.popups) {
+        pop.y -= 1.3;
+        pop.alpha -= 0.025;
+      }
+      rcState.popups = rcState.popups.filter((pop) => pop.alpha > 0);
+
+      for (const c of rcState.coins) {
+        c.pulse += 0.1;
+      }
+
+      if (!rcState.running) return;
+
+      const p = rcState.player;
+      if (p.invulnTimer > 0) p.invulnTimer--;
+
+      const wantsTurbo = (keys.up || keys.shoot) && rcState.nitro > 1;
+      rcState.turboActive = wantsTurbo;
+
+      if (rcState.turboActive) {
+        rcState.nitro = Math.max(0, rcState.nitro - 0.85);
+        rcState.score += 1;
+      } else {
+        rcState.nitro = Math.min(100, rcState.nitro + 0.22);
+      }
+
+      const baseScroll = Math.min(14.5, 7.2 + rcState.distance / 1200);
+      const currentScroll = rcState.turboActive ? baseScroll * 1.55 : baseScroll;
+
+      rcState.roadScroll = (rcState.roadScroll + currentScroll) % 60;
+      rcState.distance += currentScroll;
+
+      const targetX = getLaneCenterX(p.lane);
+      const diffX = targetX - p.x;
+      p.x += diffX * 0.24;
+      p.tilt *= 0.82;
+      if (Math.abs(diffX) > 2) {
+        p.tilt = Math.max(-0.22, Math.min(0.22, diffX * 0.0045));
+      }
+
+      /* יצירת מכוניות יריב */
+      rcState.spawnTimer--;
+      if (rcState.spawnTimer <= 0) {
+        spawnRacingRival();
+        const minGap = Math.max(24, 52 - Math.floor(rcState.distance / 1400));
+        rcState.spawnTimer = minGap + Math.floor(Math.random() * 18);
+      }
+
+      /* יצירת מטבעות טורבו */
+      rcState.coinTimer--;
+      if (rcState.coinTimer <= 0) {
+        spawnRacingCoin();
+        rcState.coinTimer = 55 + Math.floor(Math.random() * 45);
+      }
+
+      /* עדכון מטבעות */
+      for (let i = rcState.coins.length - 1; i >= 0; i--) {
+        const c = rcState.coins[i];
+        c.y += currentScroll * 0.92;
+
+        if (Math.hypot(p.x - c.x, p.y - c.y) < p.w * 0.55 + c.r) {
+          rcState.score += 15;
+          rcState.nitro = Math.min(100, rcState.nitro + 25);
+          spawnRacingParticles(c.x, c.y, '#38bdf8', 12);
+          spawnRacingPopup(c.x, c.y - 14, '+15 ⚡', '#38bdf8');
+          rcState.coins.splice(i, 1);
+          continue;
+        }
+
+        if (c.y > rcCanvas.height + 40) {
+          rcState.coins.splice(i, 1);
+        }
+      }
+
+      /* עדכון מכוניות יריב ובדיקת עקיפות / התנגשויות */
+      for (let i = rcState.rivals.length - 1; i >= 0; i--) {
+        const r = rcState.rivals[i];
+        const rivalRelSpeed = currentScroll - currentScroll * r.speedFactor * 0.62;
+        r.y += Math.max(2.4, rivalRelSpeed);
+
+        if (!r.passed && r.y - r.h / 2 > p.y + p.h / 2) {
+          r.passed = true;
+          rcState.score += 25;
+          spawnRacingPopup(r.x, p.y - 26, 'עקיפה! +25', '#4ade80');
+        }
+
+        const hitX = Math.abs(p.x - r.x) < (p.w + r.w) * 0.42;
+        const hitY = Math.abs(p.y - r.y) < (p.h + r.h) * 0.42;
+
+        if (hitX && hitY) {
+          if (p.invulnTimer <= 0) {
+            finishRacingGame();
+            return;
+          }
+        }
+
+        if (r.y > rcCanvas.height + 120) {
+          rcState.rivals.splice(i, 1);
+        }
+      }
+
+      updateRacingHud();
+    }
+
+    function drawRacingCar(x, y, w, h, bodyColor, trimColor, tilt, isPlayer, isTurbo) {
+      rcCtx.save();
+      rcCtx.translate(x, y);
+      rcCtx.rotate(tilt);
+
+      /* להבות טורבו מאחור */
+      if (isPlayer && isTurbo) {
+        const flameLen = 18 + Math.random() * 14;
+        rcCtx.fillStyle = '#38bdf8';
+        rcCtx.beginPath();
+        rcCtx.moveTo(-11, h / 2);
+        rcCtx.lineTo(0, h / 2 + flameLen);
+        rcCtx.lineTo(11, h / 2);
+        rcCtx.closePath();
+        rcCtx.fill();
+      }
+
+      /* גלגלים */
+      rcCtx.fillStyle = '#090d16';
+      const wheelW = 8;
+      const wheelH = 18;
+      rcCtx.fillRect(-w / 2 - 3, -h / 2 + 10, wheelW, wheelH);
+      rcCtx.fillRect(w / 2 - 5, -h / 2 + 10, wheelW, wheelH);
+      rcCtx.fillRect(-w / 2 - 3, h / 2 - 28, wheelW, wheelH);
+      rcCtx.fillRect(w / 2 - 5, h / 2 - 28, wheelW, wheelH);
+
+      /* גוף הרכב */
+      rcCtx.shadowColor = isPlayer ? (isTurbo ? '#38bdf8' : '#22c55e') : bodyColor;
+      rcCtx.shadowBlur = isPlayer ? 14 : 8;
+      rcCtx.fillStyle = bodyColor;
+      rcCtx.strokeStyle = trimColor;
+      rcCtx.lineWidth = 2.2;
+      rcCtx.beginPath();
+      if (rcCtx.roundRect) {
+        rcCtx.roundRect(-w / 2, -h / 2, w, h, 11);
+      } else {
+        rcCtx.rect(-w / 2, -h / 2, w, h);
+      }
+      rcCtx.fill();
+      rcCtx.stroke();
+      rcCtx.shadowBlur = 0;
+
+      /* שמשה קדמית וגג */
+      rcCtx.fillStyle = '#0f172a';
+      rcCtx.fillRect(-w / 2 + 8, -h / 2 + 18, w - 16, 15);
+      rcCtx.fillRect(-w / 2 + 10, -h / 2 + 36, w - 20, 22);
+
+      /* פנסים קדמיים */
+      rcCtx.fillStyle = '#fef08a';
+      rcCtx.fillRect(-w / 2 + 6, -h / 2 + 2, 9, 5);
+      rcCtx.fillRect(w / 2 - 15, -h / 2 + 2, 9, 5);
+
+      rcCtx.restore();
+    }
+
+    function drawRacingScene() {
+      rcCtx.clearRect(0, 0, rcCanvas.width, rcCanvas.height);
+
+      /* שוליים צדיים כהים עם אפקט ניאון */
+      const sideGrad = rcCtx.createLinearGradient(0, 0, rcCanvas.width, 0);
+      sideGrad.addColorStop(0, '#070b14');
+      sideGrad.addColorStop(0.24, '#0f172a');
+      sideGrad.addColorStop(0.76, '#0f172a');
+      sideGrad.addColorStop(1, '#070b14');
+      rcCtx.fillStyle = sideGrad;
+      rcCtx.fillRect(0, 0, rcCanvas.width, rcCanvas.height);
+
+      /* כביש המרוץ */
+      rcCtx.fillStyle = '#111827';
+      rcCtx.fillRect(ROAD_LEFT, 0, ROAD_WIDTH, rcCanvas.height);
+
+      /* שוליים זוהרים לכביש */
+      rcCtx.save();
+      rcCtx.shadowColor = rcState.turboActive ? '#38bdf8' : '#06b6d4';
+      rcCtx.shadowBlur = 12;
+      rcCtx.fillStyle = rcState.turboActive ? '#38bdf8' : '#06b6d4';
+      rcCtx.fillRect(ROAD_LEFT - 5, 0, 5, rcCanvas.height);
+      rcCtx.fillRect(ROAD_LEFT + ROAD_WIDTH, 0, 5, rcCanvas.height);
+      rcCtx.restore();
+
+      /* סימוני נתיבים נעים */
+      rcCtx.strokeStyle = 'rgba(248, 250, 252, 0.32)';
+      rcCtx.lineWidth = 3;
+      rcCtx.setLineDash([28, 32]);
+      rcCtx.lineDashOffset = -rcState.roadScroll;
+      for (let l = 1; l < LANE_COUNT; l++) {
+        const lx = ROAD_LEFT + l * LANE_WIDTH;
+        rcCtx.beginPath();
+        rcCtx.moveTo(lx, 0);
+        rcCtx.lineTo(lx, rcCanvas.height);
+        rcCtx.stroke();
+      }
+      rcCtx.setLineDash([]);
+
+      /* מד ניטרו בצד המסלול */
+      const barX = 42;
+      const barY = 70;
+      const barW = 22;
+      const barH = 260;
+      rcCtx.fillStyle = '#0c1220';
+      rcCtx.strokeStyle = 'rgba(148, 163, 184, 0.35)';
+      rcCtx.lineWidth = 2;
+      rcCtx.fillRect(barX, barY, barW, barH);
+      rcCtx.strokeRect(barX, barY, barW, barH);
+
+      const nitroFillH = (rcState.nitro / 100) * (barH - 4);
+      const nitroGrad = rcCtx.createLinearGradient(0, barY + barH, 0, barY);
+      nitroGrad.addColorStop(0, '#0284c7');
+      nitroGrad.addColorStop(1, '#38bdf8');
+      rcCtx.fillStyle = nitroGrad;
+      rcCtx.fillRect(barX + 2, barY + barH - 2 - nitroFillH, barW - 4, Math.max(0, nitroFillH));
+
+      rcCtx.fillStyle = '#e2e8f0';
+      rcCtx.font = 'bold 13px system-ui, sans-serif';
+      rcCtx.textAlign = 'center';
+      rcCtx.fillText('⚡ ניטרו', barX + barW / 2, barY - 12);
+      rcCtx.fillText(`${Math.round(rcState.nitro)}%`, barX + barW / 2, barY + barH + 20);
+
+      /* מטבעות טורבו */
+      for (const c of rcState.coins) {
+        const sc = 1 + Math.sin(c.pulse) * 0.1;
+        rcCtx.save();
+        rcCtx.translate(c.x, c.y);
+        rcCtx.scale(sc, sc);
+        rcCtx.shadowColor = '#38bdf8';
+        rcCtx.shadowBlur = 12;
+        rcCtx.beginPath();
+        rcCtx.arc(0, 0, c.r, 0, Math.PI * 2);
+        rcCtx.fillStyle = 'rgba(56, 189, 248, 0.25)';
+        rcCtx.fill();
+        rcCtx.font = '22px sans-serif';
+        rcCtx.textAlign = 'center';
+        rcCtx.textBaseline = 'middle';
+        rcCtx.fillText('⚡', 0, 1);
+        rcCtx.restore();
+      }
+
+      /* מכוניות יריב */
+      for (const r of rcState.rivals) {
+        drawRacingCar(r.x, r.y, r.w, r.h, r.color, r.trim, 0, false, false);
+      }
+
+      /* מכונית השחקן */
+      const p = rcState.player;
+      drawRacingCar(
+        p.x,
+        p.y,
+        p.w,
+        p.h,
+        rcState.turboActive ? '#06b6d4' : '#22c55e',
+        rcState.turboActive ? '#e0f2fe' : '#bbf7d0',
+        p.tilt,
+        true,
+        rcState.turboActive
+      );
+
+      /* חלקיקים */
+      for (const pt of rcState.particles) {
+        rcCtx.save();
+        rcCtx.globalAlpha = Math.max(0, pt.alpha);
+        rcCtx.fillStyle = pt.color;
+        rcCtx.fillRect(pt.x, pt.y, pt.size, pt.size);
+        rcCtx.restore();
+      }
+
+      /* הודעות קופצות */
+      for (const pop of rcState.popups) {
+        rcCtx.save();
+        rcCtx.globalAlpha = Math.max(0, pop.alpha);
+        rcCtx.font = 'bold 17px system-ui, sans-serif';
+        rcCtx.fillStyle = pop.color;
+        rcCtx.textAlign = 'center';
+        rcCtx.fillText(pop.text, pop.x, pop.y);
+        rcCtx.restore();
+      }
+    }
+
+    const rcWrap = document.getElementById('rc-wrap');
+    rcWrap.addEventListener('pointerdown', (e) => {
+      if (e.target.closest('button')) return;
+      rcPointerDown = true;
+      const rect = rcCanvas.getBoundingClientRect();
+      const scaleX = rcCanvas.width / rect.width;
+      const cx = (e.clientX - rect.left) * scaleX;
+      setRacingLaneFromX(cx);
+    });
+
+    /* ==========================================================
+       משחק: מבוך הסכנה (Danger Maze Shooter)
+       ========================================================== */
+    const mzCanvas = document.getElementById('mz-canvas');
+    const mzCtx = mzCanvas.getContext('2d');
+    const mzLivesEl = document.getElementById('mz-lives');
+    const mzLevelEl = document.getElementById('mz-level');
+    const mzEnemiesLeftEl = document.getElementById('mz-enemies-left');
+    const mzScoreEl = document.getElementById('mz-score');
+    const mzBestEl = document.getElementById('mz-best');
+    const mzOverlayEl = document.getElementById('mz-overlay');
+    const mzOverlayTitleEl = document.getElementById('mz-overlay-title');
+    const mzOverlayDescEl = document.getElementById('mz-overlay-desc');
+    const mzStartBtnEl = document.getElementById('mz-start-btn');
+
+    let mzBestScore = safeGetStorage('nexus_maze_best');
+    mzBestEl.textContent = mzBestScore;
+
+    const MAZE_MAPS = [
+      [
+        '##################',
+        '#P...#.......#...#',
+        '#.##.#.#####.#.#.#',
+        '#....#...E...#.#E#',
+        '####.###.###.#.###',
+        '#..E.....#...#...#',
+        '#.######.#.#####.#',
+        '#....E...#.....E.#',
+        '################X#'
+      ],
+      [
+        '##################',
+        '#P.....#.....E...#',
+        '#.####.#.#######.#',
+        '#.#..E...#.....#.#',
+        '#.#.######.###.#.#',
+        '#...#...E..#...#E#',
+        '###.#.######.###.#',
+        '#..E.........#..X#',
+        '##################'
+      ],
+      [
+        '##################',
+        '#P..#....E....#..#',
+        '#.#.#.#######.#.##',
+        '#.#...#..E..#....#',
+        '#.#####.###.####.#',
+        '#..E....#...#..E.#',
+        '#.#####.#.###.##.#',
+        '#...E...#...E...X#',
+        '##################'
+      ]
+    ];
+
+    const mzState = {
+      running: false,
+      gameOver: false,
+      score: 0,
+      lives: 3,
+      level: 1,
+      tileSize: 50,
+      offsetY: 5,
+      walls: [],
+      exitGate: { x: 800, y: 400, w: 50, h: 50, open: false },
+      player: {
+        x: 75,
+        y: 80,
+        r: 15,
+        speed: 3.7,
+        angle: 0,
+        lastMoveAngle: 0,
+        shootCooldown: 0,
+        rapidTimer: 0,
+        invulnTimer: 0
+      },
+      aimX: 300,
+      aimY: 200,
+      mouseDown: false,
+      enemies: [],
+      bullets: [],
+      enemyBullets: [],
+      pickups: [],
+      particles: [],
+      popups: []
+    };
+
+    function updateMazeHud() {
+      mzScoreEl.textContent = mzState.score;
+      mzLevelEl.textContent = mzState.level;
+      mzEnemiesLeftEl.textContent = mzState.enemies.length;
+      mzLivesEl.textContent = mzState.lives > 0 ? '❤️'.repeat(mzState.lives) : '💀';
+    }
+
+    function showMazeOverlay(title, desc, btnText = 'שחק שוב') {
+      mzOverlayTitleEl.textContent = title;
+      mzOverlayDescEl.textContent = desc;
+      mzStartBtnEl.textContent = btnText;
+      mzOverlayEl.classList.remove('hidden');
+    }
+
+    function hideMazeOverlay() {
+      mzOverlayEl.classList.add('hidden');
+    }
+
+    function buildMazeLevel(levelNum) {
+      const mapIndex = (levelNum - 1) % MAZE_MAPS.length;
+      const layout = MAZE_MAPS[mapIndex];
+      const ts = mzState.tileSize;
+      const oy = mzState.offsetY;
+
+      mzState.walls = [];
+      mzState.enemies = [];
+      mzState.bullets = [];
+      mzState.enemyBullets = [];
+      mzState.pickups = [];
+
+      const extraEnemies = Math.min(3, Math.floor((levelNum - 1) / MAZE_MAPS.length));
+      const openFloorSpots = [];
+
+      for (let r = 0; r < layout.length; r++) {
+        for (let c = 0; c < layout[r].length; c++) {
+          const ch = layout[r][c];
+          const wx = c * ts;
+          const wy = r * ts + oy;
+
+          if (ch === '#') {
+            mzState.walls.push({ x: wx, y: wy, w: ts, h: ts });
+          } else if (ch === 'P') {
+            mzState.player.x = wx + ts / 2;
+            mzState.player.y = wy + ts / 2;
+            mzState.player.angle = 0;
+            mzState.player.lastMoveAngle = 0;
+          } else if (ch === 'X') {
+            mzState.exitGate = { x: wx, y: wy, w: ts, h: ts, open: false };
+          } else if (ch === 'E') {
+            mzState.enemies.push(createMazeEnemy(wx + ts / 2, wy + ts / 2, levelNum));
+          } else if (ch === '.') {
+            openFloorSpots.push({ x: wx + ts / 2, y: wy + ts / 2 });
+          }
+        }
+      }
+
+      for (let i = 0; i < extraEnemies; i++) {
+        const candidate = openFloorSpots.find(
+          (pt) =>
+            Math.hypot(pt.x - mzState.player.x, pt.y - mzState.player.y) > 200 &&
+            !mzState.enemies.some((en) => Math.hypot(pt.x - en.x, pt.y - en.y) < 70)
+        );
+        if (candidate) {
+          mzState.enemies.push(createMazeEnemy(candidate.x, candidate.y, levelNum));
+        }
+      }
+
+      const farSpots = openFloorSpots.filter(
+        (pt) => Math.hypot(pt.x - mzState.player.x, pt.y - mzState.player.y) > 180
+      );
+      if (farSpots.length > 0) {
+        const spot1 = farSpots[Math.floor(Math.random() * farSpots.length)];
+        mzState.pickups.push({ kind: 'rapid', emoji: '⚡', x: spot1.x, y: spot1.y, r: 14 });
+      }
+      if (farSpots.length > 3) {
+        const spot2 = farSpots[(Math.floor(Math.random() * farSpots.length) + 3) % farSpots.length];
+        mzState.pickups.push({ kind: 'heal', emoji: '❤️', x: spot2.x, y: spot2.y, r: 14 });
+      }
+
+      updateMazeHud();
+    }
+
+    function createMazeEnemy(x, y, levelNum) {
+      const hp = levelNum >= 3 && Math.random() < 0.4 ? 3 : 2;
+      const dirs = [
+        { vx: 1, vy: 0 },
+        { vx: -1, vy: 0 },
+        { vx: 0, vy: 1 },
+        { vx: 0, vy: -1 }
+      ];
+      const chosen = dirs[Math.floor(Math.random() * dirs.length)];
+      return {
+        x,
+        y,
+        r: 16,
+        hp,
+        maxHp: hp,
+        speed: Math.min(2.7, 1.45 + (levelNum - 1) * 0.16),
+        vx: chosen.vx,
+        vy: chosen.vy,
+        dirTimer: 60 + Math.floor(Math.random() * 80),
+        shootTimer: 55 + Math.floor(Math.random() * 70),
+        facing: 0
+      };
+    }
+
+    function circleHitsMazeWall(cx, cy, radius) {
+      for (const w of mzState.walls) {
+        const closestX = Math.max(w.x, Math.min(cx, w.x + w.w));
+        const closestY = Math.max(w.y, Math.min(cy, w.y + w.h));
+        const dx = cx - closestX;
+        const dy = cy - closestY;
+        if (dx * dx + dy * dy < radius * radius) {
+          return true;
+        }
+      }
+      return false;
+    }
+
+    function hasClearLineOfSight(x1, y1, x2, y2) {
+      const dist = Math.hypot(x2 - x1, y2 - y1);
+      const steps = Math.ceil(dist / 12);
+      for (let i = 1; i < steps; i++) {
+        const t = i / steps;
+        const px = x1 + (x2 - x1) * t;
+        const py = y1 + (y2 - y1) * t;
+        if (circleHitsMazeWall(px, py, 3)) {
+          return false;
+        }
+      }
+      return true;
+    }
+
+    function moveCircleInMaze(entity, dx, dy) {
+      if (dx !== 0) {
+        const nextX = entity.x + dx;
+        if (
+          nextX - entity.r >= 0 &&
+          nextX + entity.r <= mzCanvas.width &&
+          !circleHitsMazeWall(nextX, entity.y, entity.r)
+        ) {
+          entity.x = nextX;
+        }
+      }
+      if (dy !== 0) {
+        const nextY = entity.y + dy;
+        if (
+          nextY - entity.r >= mzState.offsetY &&
+          nextY + entity.r <= mzCanvas.height - mzState.offsetY &&
+          !circleHitsMazeWall(entity.x, nextY, entity.r)
+        ) {
+          entity.y = nextY;
+        }
+      }
+    }
+
+    function spawnMazeParticles(x, y, color, count = 14) {
+      for (let i = 0; i < count; i++) {
+        const ang = Math.random() * Math.PI * 2;
+        const spd = Math.random() * 4 + 1;
+        mzState.particles.push({
+          x,
+          y,
+          vx: Math.cos(ang) * spd,
+          vy: Math.sin(ang) * spd,
+          size: Math.random() * 4 + 2,
+          alpha: 1,
+          color
+        });
+      }
+    }
+
+    function spawnMazePopup(x, y, text, color) {
+      mzState.popups.push({
+        x,
+        y,
+        text,
+        color,
+        alpha: 1
+      });
+    }
+
+    function fireMazePlayerBullet() {
+      const p = mzState.player;
+      const gunLen = p.r + 8;
+      const bx = p.x + Math.cos(p.angle) * gunLen;
+      const by = p.y + Math.sin(p.angle) * gunLen;
+
+      if (circleHitsMazeWall(bx, by, 4)) return;
+
+      const speed = 9.5;
+      mzState.bullets.push({
+        x: bx,
+        y: by,
+        vx: Math.cos(p.angle) * speed,
+        vy: Math.sin(p.angle) * speed,
+        r: 4.5
+      });
+
+      p.shootCooldown = p.rapidTimer > 0 ? 7 : 15;
+    }
+
+    function resetMazeGame() {
+      mzState.running = false;
+      mzState.gameOver = false;
+      mzState.score = 0;
+      mzState.lives = 3;
+      mzState.level = 1;
+      mzState.mouseDown = false;
+      mzState.player.shootCooldown = 0;
+      mzState.player.rapidTimer = 0;
+      mzState.player.invulnTimer = 0;
+      mzState.particles = [];
+      mzState.popups = [];
+      buildMazeLevel(1);
+      showMazeOverlay(
+        'מוכנים לפרוץ את מבוך הסכנה?',
+        'נווטו במבוך בעזרת מקשי החצים (↑ ↓ ← →) או W / A / S / D. כוונו וירו בעזרת העכבר (או לחצו על Space לירי לכיוון התנועה). חסלו את כל האנשים החמושים כדי לפתוח את שער היציאה הירוק 🚪!',
+        'התחל משימה'
+      );
+      drawMazeScene();
+    }
+
+    function startMazeGame() {
+      if (mzState.gameOver || mzState.lives <= 0) {
+        mzState.score = 0;
+        mzState.lives = 3;
+        mzState.level = 1;
+        mzState.player.rapidTimer = 0;
+        mzState.player.invulnTimer = 0;
+        mzState.particles = [];
+        mzState.popups = [];
+        buildMazeLevel(1);
+      }
+      mzState.gameOver = false;
+      mzState.running = true;
+      updateMazeHud();
+      hideMazeOverlay();
+    }
+
+    function hitMazePlayer() {
+      const p = mzState.player;
+      if (p.invulnTimer > 0) return;
+
+      mzState.lives -= 1;
+      p.invulnTimer = 75;
+      spawnMazeParticles(p.x, p.y, '#ef4444', 20);
+      spawnMazePopup(p.x, p.y - 20, 'נפגעת! -1 ❤️', '#f87171');
+      updateMazeHud();
+
+      if (mzState.lives <= 0) {
+        mzState.running = false;
+        mzState.gameOver = true;
+        if (mzState.score > mzBestScore) {
+          mzBestScore = mzState.score;
+          safeSetStorage('nexus_maze_best', mzBestScore);
+          mzBestEl.textContent = mzBestScore;
+        }
+        showMazeOverlay(
+          'נפלת בקרב במבוך!',
+          `צברתם ${mzState.score} נקודות והגעתם לשלב ${mzState.level} | שיא אישי: ${mzBestScore}`,
+          'נסו שוב'
+        );
+      }
+    }
+
+    function updateMazeGame() {
+      for (const pt of mzState.particles) {
+        pt.x += pt.vx;
+        pt.y += pt.vy;
+        pt.alpha -= 0.032;
+      }
+      mzState.particles = mzState.particles.filter((pt) => pt.alpha > 0);
+
+      for (const pop of mzState.popups) {
+        pop.y -= 1.25;
+        pop.alpha -= 0.025;
+      }
+      mzState.popups = mzState.popups.filter((pop) => pop.alpha > 0);
+
+      if (!mzState.running) return;
+
+      const p = mzState.player;
+      if (p.shootCooldown > 0) p.shootCooldown--;
+      if (p.rapidTimer > 0) p.rapidTimer--;
+      if (p.invulnTimer > 0) p.invulnTimer--;
+
+      let dx = 0;
+      let dy = 0;
+      if (keys.left) dx -= 1;
+      if (keys.right) dx += 1;
+      if (keys.up) dy -= 1;
+      if (keys.down) dy += 1;
+
+      if (dx !== 0 || dy !== 0) {
+        const len = Math.hypot(dx, dy);
+        const mx = (dx / len) * p.speed;
+        const my = (dy / len) * p.speed;
+        moveCircleInMaze(p, mx, my);
+        p.lastMoveAngle = Math.atan2(my, mx);
+        if (!mzState.mouseDown) {
+          p.angle = p.lastMoveAngle;
+        }
+      }
+
+      if (mzState.mouseDown) {
+        p.angle = Math.atan2(mzState.aimY - p.y, mzState.aimX - p.x);
+      }
+
+      if ((mzState.mouseDown || keys.shoot) && p.shootCooldown <= 0) {
+        fireMazePlayerBullet();
+      }
+
+      for (let i = mzState.pickups.length - 1; i >= 0; i--) {
+        const pk = mzState.pickups[i];
+        if (Math.hypot(p.x - pk.x, p.y - pk.y) < p.r + pk.r) {
+          if (pk.kind === 'heal') {
+            mzState.lives = Math.min(4, mzState.lives + 1);
+            spawnMazeParticles(pk.x, pk.y, '#22c55e', 14);
+            spawnMazePopup(pk.x, pk.y - 12, '+1 ❤️ חיים!', '#4ade80');
+          } else {
+            p.rapidTimer = 360;
+            spawnMazeParticles(pk.x, pk.y, '#38bdf8', 14);
+            spawnMazePopup(pk.x, pk.y - 12, 'ירי מהיר! ⚡', '#38bdf8');
+          }
+          mzState.score += 15;
+          updateMazeHud();
+          mzState.pickups.splice(i, 1);
+        }
+      }
+
+      for (let i = mzState.bullets.length - 1; i >= 0; i--) {
+        const b = mzState.bullets[i];
+        b.x += b.vx;
+        b.y += b.vy;
+
+        if (
+          b.x < 0 ||
+          b.x > mzCanvas.width ||
+          b.y < 0 ||
+          b.y > mzCanvas.height ||
+          circleHitsMazeWall(b.x, b.y, b.r)
+        ) {
+          spawnMazeParticles(b.x, b.y, '#38bdf8', 5);
+          mzState.bullets.splice(i, 1);
+          continue;
+        }
+
+        let hitEnemy = false;
+        for (let j = mzState.enemies.length - 1; j >= 0; j--) {
+          const en = mzState.enemies[j];
+          if (Math.hypot(b.x - en.x, b.y - en.y) < b.r + en.r) {
+            hitEnemy = true;
+            en.hp -= 1;
+            spawnMazeParticles(b.x, b.y, '#f59e0b', 8);
+
+            if (en.hp <= 0) {
+              mzState.score += 35;
+              spawnMazeParticles(en.x, en.y, '#ef4444', 20);
+              spawnMazePopup(en.x, en.y - 14, 'חוסל! +35', '#fbbf24');
+              mzState.enemies.splice(j, 1);
+              updateMazeHud();
+
+              if (mzState.enemies.length === 0) {
+                mzState.exitGate.open = true;
+                spawnMazePopup(p.x, p.y - 26, 'כל האויבים חוסלו! השער 🚪 נפתח!', '#4ade80');
+              }
+            }
+            break;
+          }
+        }
+
+        if (hitEnemy) {
+          mzState.bullets.splice(i, 1);
+        }
+      }
+
+      for (const en of mzState.enemies) {
+        const toPlayerX = p.x - en.x;
+        const toPlayerY = p.y - en.y;
+        const distToPlayer = Math.hypot(toPlayerX, toPlayerY) || 1;
+        const canSeePlayer = distToPlayer < 330 && hasClearLineOfSight(en.x, en.y, p.x, p.y);
+
+        if (canSeePlayer) {
+          en.facing = Math.atan2(toPlayerY, toPlayerX);
+          if (distToPlayer > 110) {
+            moveCircleInMaze(en, (toPlayerX / distToPlayer) * en.speed, (toPlayerY / distToPlayer) * en.speed);
+          }
+
+          en.shootTimer--;
+          if (en.shootTimer <= 0) {
+            const bSpd = Math.min(6.4, 4.4 + (mzState.level - 1) * 0.25);
+            mzState.enemyBullets.push({
+              x: en.x + Math.cos(en.facing) * (en.r + 6),
+              y: en.y + Math.sin(en.facing) * (en.r + 6),
+              vx: Math.cos(en.facing) * bSpd,
+              vy: Math.sin(en.facing) * bSpd,
+              r: 4.5
+            });
+            en.shootTimer = Math.max(48, 95 - mzState.level * 5);
+          }
+        } else {
+          en.dirTimer--;
+          const prevX = en.x;
+          const prevY = en.y;
+          moveCircleInMaze(en, en.vx * (en.speed * 0.8), en.vy * (en.speed * 0.8));
+          const stuck = Math.hypot(en.x - prevX, en.y - prevY) < 0.3;
+
+          if (en.dirTimer <= 0 || stuck) {
+            const dirs = [
+              { vx: 1, vy: 0 },
+              { vx: -1, vy: 0 },
+              { vx: 0, vy: 1 },
+              { vx: 0, vy: -1 }
+            ];
+            const pick = dirs[Math.floor(Math.random() * dirs.length)];
+            en.vx = pick.vx;
+            en.vy = pick.vy;
+            en.dirTimer = 55 + Math.floor(Math.random() * 80);
+          }
+          en.facing = Math.atan2(en.vy, en.vx);
+        }
+
+        if (Math.hypot(p.x - en.x, p.y - en.y) < p.r + en.r - 2) {
+          hitMazePlayer();
+        }
+      }
+
+      for (let i = mzState.enemyBullets.length - 1; i >= 0; i--) {
+        const eb = mzState.enemyBullets[i];
+        eb.x += eb.vx;
+        eb.y += eb.vy;
+
+        if (
+          eb.x < 0 ||
+          eb.x > mzCanvas.width ||
+          eb.y < 0 ||
+          eb.y > mzCanvas.height ||
+          circleHitsMazeWall(eb.x, eb.y, eb.r)
+        ) {
+          spawnMazeParticles(eb.x, eb.y, '#fb7185', 4);
+          mzState.enemyBullets.splice(i, 1);
+          continue;
+        }
+
+        if (Math.hypot(eb.x - p.x, eb.y - p.y) < eb.r + p.r) {
+          mzState.enemyBullets.splice(i, 1);
+          hitMazePlayer();
+        }
+      }
+
+      const gate = mzState.exitGate;
+      const gateCenterX = gate.x + gate.w / 2;
+      const gateCenterY = gate.y + gate.h / 2;
+      if (Math.hypot(p.x - gateCenterX, p.y - gateCenterY) < p.r + 22) {
+        if (gate.open) {
+          mzState.score += 100;
+          mzState.level += 1;
+          spawnMazeParticles(gateCenterX, gateCenterY, '#22c55e', 26);
+          spawnMazePopup(gateCenterX, gateCenterY - 20, `עברתם לשלב ${mzState.level}! +100`, '#4ade80');
+          buildMazeLevel(mzState.level);
+        } else {
+          if (mzState.popups.length === 0) {
+            spawnMazePopup(gateCenterX, gateCenterY - 24, 'השער נעול! חסלו קודם את כל השומרים!', '#fbbf24');
+          }
+        }
+      }
+    }
+
+    function drawMazeScene() {
+      mzCtx.clearRect(0, 0, mzCanvas.width, mzCanvas.height);
+
+      const bg = mzCtx.createLinearGradient(0, 0, mzCanvas.width, mzCanvas.height);
+      bg.addColorStop(0, '#090d16');
+      bg.addColorStop(0.5, '#111827');
+      bg.addColorStop(1, '#0b1120');
+      mzCtx.fillStyle = bg;
+      mzCtx.fillRect(0, 0, mzCanvas.width, mzCanvas.height);
+
+      mzCtx.strokeStyle = 'rgba(148, 163, 184, 0.06)';
+      mzCtx.lineWidth = 1;
+      for (let x = 0; x <= mzCanvas.width; x += mzState.tileSize) {
+        mzCtx.beginPath();
+        mzCtx.moveTo(x, mzState.offsetY);
+        mzCtx.lineTo(x, mzCanvas.height - mzState.offsetY);
+        mzCtx.stroke();
+      }
+      for (let y = mzState.offsetY; y <= mzCanvas.height - mzState.offsetY; y += mzState.tileSize) {
+        mzCtx.beginPath();
+        mzCtx.moveTo(0, y);
+        mzCtx.lineTo(mzCanvas.width, y);
+        mzCtx.stroke();
+      }
+
+      const gate = mzState.exitGate;
+      mzCtx.save();
+      mzCtx.fillStyle = gate.open ? 'rgba(34, 197, 94, 0.25)' : 'rgba(239, 68, 68, 0.2)';
+      mzCtx.strokeStyle = gate.open ? '#22c55e' : '#ef4444';
+      mzCtx.lineWidth = 3;
+      mzCtx.fillRect(gate.x + 4, gate.y + 4, gate.w - 8, gate.h - 8);
+      mzCtx.strokeRect(gate.x + 4, gate.y + 4, gate.w - 8, gate.h - 8);
+      mzCtx.font = '26px sans-serif';
+      mzCtx.textAlign = 'center';
+      mzCtx.textBaseline = 'middle';
+      mzCtx.fillText(gate.open ? '🚪' : '🔒', gate.x + gate.w / 2, gate.y + gate.h / 2 + 1);
+      mzCtx.restore();
+
+      for (const w of mzState.walls) {
+        mzCtx.fillStyle = '#1e293b';
+        mzCtx.fillRect(w.x, w.y, w.w, w.h);
+        mzCtx.strokeStyle = '#38bdf8';
+        mzCtx.lineWidth = 1.4;
+        mzCtx.strokeRect(w.x + 1, w.y + 1, w.w - 2, w.h - 2);
+
+        mzCtx.fillStyle = 'rgba(56, 189, 248, 0.08)';
+        mzCtx.fillRect(w.x + 6, w.y + 6, w.w - 12, w.h - 12);
+      }
+
+      for (const pk of mzState.pickups) {
+        mzCtx.save();
+        mzCtx.beginPath();
+        mzCtx.arc(pk.x, pk.y, 16, 0, Math.PI * 2);
+        mzCtx.fillStyle = pk.kind === 'heal' ? 'rgba(34, 197, 94, 0.2)' : 'rgba(56, 189, 248, 0.2)';
+        mzCtx.fill();
+        mzCtx.font = '22px sans-serif';
+        mzCtx.textAlign = 'center';
+        mzCtx.textBaseline = 'middle';
+        mzCtx.fillText(pk.emoji, pk.x, pk.y + 1);
+        mzCtx.restore();
+      }
+
+      for (const b of mzState.bullets) {
+        mzCtx.save();
+        mzCtx.shadowColor = '#38bdf8';
+        mzCtx.shadowBlur = 10;
+        mzCtx.fillStyle = '#7dd3fc';
+        mzCtx.beginPath();
+        mzCtx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
+        mzCtx.fill();
+        mzCtx.restore();
+      }
+
+      for (const eb of mzState.enemyBullets) {
+        mzCtx.save();
+        mzCtx.shadowColor = '#ef4444';
+        mzCtx.shadowBlur = 10;
+        mzCtx.fillStyle = '#fca5a5';
+        mzCtx.beginPath();
+        mzCtx.arc(eb.x, eb.y, eb.r, 0, Math.PI * 2);
+        mzCtx.fill();
+        mzCtx.restore();
+      }
+
+      for (const en of mzState.enemies) {
+        mzCtx.save();
+        mzCtx.translate(en.x, en.y);
+
+        mzCtx.save();
+        mzCtx.rotate(en.facing);
+        mzCtx.fillStyle = '#94a3b8';
+        mzCtx.fillRect(6, -3, 16, 6);
+        mzCtx.restore();
+
+        mzCtx.beginPath();
+        mzCtx.arc(0, 0, en.r, 0, Math.PI * 2);
+        mzCtx.fillStyle = '#dc2626';
+        mzCtx.fill();
+        mzCtx.lineWidth = 2.2;
+        mzCtx.strokeStyle = '#fecaca';
+        mzCtx.stroke();
+
+        mzCtx.font = '21px sans-serif';
+        mzCtx.textAlign = 'center';
+        mzCtx.textBaseline = 'middle';
+        mzCtx.fillText('👿', 0, 1);
+
+        mzCtx.fillStyle = 'rgba(0,0,0,0.65)';
+        mzCtx.fillRect(-15, -en.r - 10, 30, 4);
+        mzCtx.fillStyle = '#f87171';
+        mzCtx.fillRect(-15, -en.r - 10, 30 * (en.hp / en.maxHp), 4);
+
+        mzCtx.restore();
+      }
+
+      const p = mzState.player;
+      const blink = p.invulnTimer > 0 && Math.floor(p.invulnTimer / 5) % 2 === 0;
+      if (!blink) {
+        mzCtx.save();
+        mzCtx.translate(p.x, p.y);
+
+        mzCtx.save();
+        mzCtx.rotate(p.angle);
+        mzCtx.fillStyle = p.rapidTimer > 0 ? '#38bdf8' : '#e2e8f0';
+        mzCtx.fillRect(6, -3.5, 18, 7);
+        mzCtx.restore();
+
+        mzCtx.beginPath();
+        mzCtx.arc(0, 0, p.r, 0, Math.PI * 2);
+        mzCtx.fillStyle = p.rapidTimer > 0 ? '#0284c7' : '#2563eb';
+        mzCtx.fill();
+        mzCtx.lineWidth = 2.5;
+        mzCtx.strokeStyle = '#bae6fd';
+        mzCtx.stroke();
+
+        mzCtx.font = '20px sans-serif';
+        mzCtx.textAlign = 'center';
+        mzCtx.textBaseline = 'middle';
+        mzCtx.fillText('🕵️', 0, 1);
+        mzCtx.restore();
+      }
+
+      for (const pt of mzState.particles) {
+        mzCtx.save();
+        mzCtx.globalAlpha = Math.max(0, pt.alpha);
+        mzCtx.fillStyle = pt.color;
+        mzCtx.fillRect(pt.x, pt.y, pt.size, pt.size);
+        mzCtx.restore();
+      }
+
+      for (const pop of mzState.popups) {
+        mzCtx.save();
+        mzCtx.globalAlpha = Math.max(0, pop.alpha);
+        mzCtx.font = 'bold 16px system-ui, sans-serif';
+        mzCtx.fillStyle = pop.color;
+        mzCtx.textAlign = 'center';
+        mzCtx.fillText(pop.text, pop.x, pop.y);
+        mzCtx.restore();
+      }
+    }
+
+    const mzWrap = document.getElementById('mz-wrap');
+    function updateMazeAimPos(clientX, clientY) {
+      const rect = mzCanvas.getBoundingClientRect();
+      const scaleX = mzCanvas.width / rect.width;
+      const scaleY = mzCanvas.height / rect.height;
+      mzState.aimX = (clientX - rect.left) * scaleX;
+      mzState.aimY = (clientY - rect.top) * scaleY;
+    }
+
+    mzWrap.addEventListener('pointerdown', (e) => {
+      if (e.target.closest('button')) return;
+      mzState.mouseDown = true;
+      updateMazeAimPos(e.clientX, e.clientY);
+      if (mzState.running && mzState.player.shootCooldown <= 0) {
+        mzState.player.angle = Math.atan2(mzState.aimY - mzState.player.y, mzState.aimX - mzState.player.x);
+        fireMazePlayerBullet();
+      }
+    });
+
+    /* ==========================================================
+       משחק: פסנתר הקסם (Magic Piano) - צלילי Web Audio + אתגר שירים
+       ========================================================== */
+    const pnScoreEl = document.getElementById('pn-score');
+    const pnBestEl = document.getElementById('pn-best');
+    const pnStreakEl = document.getElementById('pn-streak');
+    const pnStatusEl = document.getElementById('pn-status');
+    const pianoKeyboardEl = document.getElementById('piano-keyboard');
+
+    let pnBestScore = safeGetStorage('nexus_piano_best');
+    pnBestEl.textContent = pnBestScore;
+
+    const PIANO_NOTES = [
+      { id: 'C4', he: 'דו', freq: 261.63, type: 'white', keyCode: 'KeyA', keyChar: 'A' },
+      { id: 'C#4', he: 'דו#', freq: 277.18, type: 'black', keyCode: 'KeyW', keyChar: 'W', leftPct: 8.0 },
+      { id: 'D4', he: 'רה', freq: 293.66, type: 'white', keyCode: 'KeyS', keyChar: 'S' },
+      { id: 'D#4', he: 'רה#', freq: 311.13, type: 'black', keyCode: 'KeyE', keyChar: 'E', leftPct: 19.1 },
+      { id: 'E4', he: 'מי', freq: 329.63, type: 'white', keyCode: 'KeyD', keyChar: 'D' },
+      { id: 'F4', he: 'פה', freq: 349.23, type: 'white', keyCode: 'KeyF', keyChar: 'F' },
+      { id: 'F#4', he: 'פה#', freq: 369.99, type: 'black', keyCode: 'KeyT', keyChar: 'T', leftPct: 41.3 },
+      { id: 'G4', he: 'סול', freq: 392.00, type: 'white', keyCode: 'KeyG', keyChar: 'G' },
+      { id: 'G#4', he: 'סול#', freq: 415.30, type: 'black', keyCode: 'KeyY', keyChar: 'Y', leftPct: 52.4 },
+      { id: 'A4', he: 'לה', freq: 440.00, type: 'white', keyCode: 'KeyH', keyChar: 'H' },
+      { id: 'A#4', he: 'לה#', freq: 466.16, type: 'black', keyCode: 'KeyU', keyChar: 'U', leftPct: 63.5 },
+      { id: 'B4', he: 'סי', freq: 493.88, type: 'white', keyCode: 'KeyJ', keyChar: 'J' },
+      { id: 'C5', he: 'דו גבוה', freq: 523.25, type: 'white', keyCode: 'KeyK', keyChar: 'K' },
+      { id: 'C#5', he: 'דו#5', freq: 554.37, type: 'black', keyCode: 'KeyO', keyChar: 'O', leftPct: 85.7 },
+      { id: 'D5', he: 'רה גבוה', freq: 587.33, type: 'white', keyCode: 'KeyL', keyChar: 'L' }
+    ];
+
+    const PIANO_SONGS = {
+      twinkle: {
+        title: 'יונתן הקטן / כוכב קטן',
+        notes: ['G4', 'E4', 'E4', 'F4', 'D4', 'D4', 'C4', 'D4', 'E4', 'F4', 'G4', 'G4', 'G4']
+      },
+      happy: {
+        title: 'יום הולדת שמח',
+        notes: ['C4', 'C4', 'D4', 'C4', 'F4', 'E4', 'C4', 'C4', 'D4', 'C4', 'G4', 'F4']
+      },
+      ode: {
+        title: 'האודה לשמחה',
+        notes: ['E4', 'E4', 'F4', 'G4', 'G4', 'F4', 'E4', 'D4', 'C4', 'C4', 'D4', 'E4', 'E4', 'D4', 'D4']
+      },
+      jingle: {
+        title: "ג'ינגל בלס",
+        notes: ['E4', 'E4', 'E4', 'E4', 'E4', 'E4', 'E4', 'G4', 'C4', 'D4', 'E4', 'F4', 'F4', 'F4', 'F4', 'E4', 'E4', 'E4', 'D4', 'D4', 'E4', 'D4', 'G4']
+      }
+    };
+
+    const pnState = {
+      mode: 'song',
+      songKey: 'twinkle',
+      stepIndex: 0,
+      score: 0,
+      streak: 0,
+      audioCtx: null,
+      previewTimers: [],
+      keyElements: {}
+    };
+
+    function ensureAudioContext() {
+      if (!pnState.audioCtx) {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (AudioCtx) {
+          pnState.audioCtx = new AudioCtx();
+        }
+      }
+      if (pnState.audioCtx && pnState.audioCtx.state === 'suspended') {
+        pnState.audioCtx.resume();
+      }
+    }
+
+    function playPianoTone(freq, duration = 0.55) {
+      ensureAudioContext();
+      const ctx = pnState.audioCtx;
+      if (!ctx) return;
+
+      const now = ctx.currentTime;
+      const oscMain = ctx.createOscillator();
+      const oscHarmonic = ctx.createOscillator();
+      const gainNode = ctx.createGain();
+
+      oscMain.type = 'triangle';
+      oscMain.frequency.setValueAtTime(freq, now);
+
+      oscHarmonic.type = 'sine';
+      oscHarmonic.frequency.setValueAtTime(freq * 2, now);
+
+      const harmonicGain = ctx.createGain();
+      harmonicGain.gain.setValueAtTime(0.18, now);
+
+      gainNode.gain.setValueAtTime(0.001, now);
+      gainNode.gain.exponentialRampToValueAtTime(0.36, now + 0.02);
+      gainNode.gain.exponentialRampToValueAtTime(0.001, now + duration);
+
+      oscMain.connect(gainNode);
+      oscHarmonic.connect(harmonicGain);
+      harmonicGain.connect(gainNode);
+      gainNode.connect(ctx.destination);
+
+      oscMain.start(now);
+      oscHarmonic.start(now);
+      oscMain.stop(now + duration + 0.02);
+      oscHarmonic.stop(now + duration + 0.02);
+    }
+
+    function buildPianoKeyboard() {
+      pianoKeyboardEl.innerHTML = '';
+      pnState.keyElements = {};
+
+      for (const note of PIANO_NOTES) {
+        const keyBtn = document.createElement('div');
+        keyBtn.className = note.type === 'white' ? 'piano-key-white' : 'piano-key-black';
+        if (note.type === 'black') {
+          keyBtn.style.left = `${note.leftPct}%`;
+        }
+        keyBtn.dataset.noteId = note.id;
+
+        const label = document.createElement('span');
+        label.className = 'key-note-label';
+        label.textContent = note.he;
+
+        const shortcut = document.createElement('span');
+        shortcut.className = 'key-shortcut-badge';
+        shortcut.textContent = note.keyChar;
+
+        keyBtn.appendChild(label);
+        keyBtn.appendChild(shortcut);
+
+        keyBtn.addEventListener('pointerdown', (e) => {
+          e.preventDefault();
+          triggerPianoNote(note.id);
+        });
+
+        pianoKeyboardEl.appendChild(keyBtn);
+        pnState.keyElements[note.id] = keyBtn;
+      }
+
+      updatePianoHighlight();
+    }
+
+    function updatePianoHud() {
+      pnScoreEl.textContent = pnState.score;
+      pnStreakEl.textContent = pnState.streak;
+      if (pnState.score > pnBestScore) {
+        pnBestScore = pnState.score;
+        safeSetStorage('nexus_piano_best', pnBestScore);
+        pnBestEl.textContent = pnBestScore;
+      }
+    }
+
+    function updatePianoHighlight() {
+      Object.values(pnState.keyElements).forEach((el) => el.classList.remove('target-next'));
+
+      if (pnState.mode !== 'song') {
+        pnStatusEl.textContent = 'מצב נגינה חופשית: לחצו על כל קליד או על המקלדת כדי ליצור מנגינה!';
+        return;
+      }
+
+      const song = PIANO_SONGS[pnState.songKey];
+      const nextNoteId = song.notes[pnState.stepIndex];
+      const nextEl = pnState.keyElements[nextNoteId];
+      const noteObj = PIANO_NOTES.find((n) => n.id === nextNoteId);
+
+      if (nextEl && noteObj) {
+        nextEl.classList.add('target-next');
+        pnStatusEl.textContent = `שיר: ${song.title} (${pnState.stepIndex + 1}/${song.notes.length}) — התו הבא: ${noteObj.he} [${noteObj.keyChar}]`;
+      }
+    }
+
+    function flashPressedKey(noteId) {
+      const el = pnState.keyElements[noteId];
+      if (!el) return;
+      el.classList.add('pressed');
+      setTimeout(() => {
+        el.classList.remove('pressed');
+      }, 170);
+    }
+
+    function clearSongPreviewTimers() {
+      for (const t of pnState.previewTimers) {
+        clearTimeout(t);
+      }
+      pnState.previewTimers = [];
+    }
+
+    function triggerPianoNote(noteId) {
+      const noteObj = PIANO_NOTES.find((n) => n.id === noteId);
+      if (!noteObj) return;
+
+      playPianoTone(noteObj.freq);
+      flashPressedKey(noteId);
+
+      if (pnState.mode === 'free') {
+        pnState.score += 2;
+        pnState.streak += 1;
+        updatePianoHud();
+        return;
+      }
+
+      const song = PIANO_SONGS[pnState.songKey];
+      const expectedNoteId = song.notes[pnState.stepIndex];
+
+      if (noteId === expectedNoteId) {
+        pnState.streak += 1;
+        const bonus = Math.min(25, 10 + Math.floor(pnState.streak / 3) * 5);
+        pnState.score += bonus;
+        pnState.stepIndex += 1;
+
+        if (pnState.stepIndex >= song.notes.length) {
+          pnState.score += 50;
+          pnState.stepIndex = 0;
+          updatePianoHud();
+          updatePianoHighlight();
+          pnStatusEl.textContent = `כל הכבוד! סיימתם את "${song.title}" בהצלחה (+50 בונוס)! נגנו שוב או בחרו שיר אחר 🎶`;
+          return;
+        }
+
+        updatePianoHud();
+        updatePianoHighlight();
+      } else {
+        pnState.streak = 0;
+        updatePianoHud();
+        const expectedObj = PIANO_NOTES.find((n) => n.id === expectedNoteId);
+        pnStatusEl.textContent = `אופס! לחצתם על ${noteObj.he}, נסו ללחוץ על הקליד המואר: ${expectedObj ? expectedObj.he : ''}`;
+      }
+    }
+
+    function setPianoMode(mode) {
+      clearSongPreviewTimers();
+      pnState.mode = mode;
+      pnState.stepIndex = 0;
+
+      document.getElementById('pn-mode-song').classList.toggle('active', mode === 'song');
+      document.getElementById('pn-mode-free').classList.toggle('active', mode === 'free');
+      document.getElementById('pn-song-controls').style.display = mode === 'song' ? 'flex' : 'none';
+
+      updatePianoHighlight();
+    }
+
+    function changePianoSong() {
+      clearSongPreviewTimers();
+      const selectEl = document.getElementById('pn-song-select');
+      pnState.songKey = selectEl.value;
+      pnState.stepIndex = 0;
+      updatePianoHighlight();
+    }
+
+    function playSongPreview() {
+      clearSongPreviewTimers();
+      const song = PIANO_SONGS[pnState.songKey];
+      pnStatusEl.textContent = `משמיע דוגמה: ${song.title}...`;
+
+      song.notes.forEach((noteId, idx) => {
+        const timer = setTimeout(() => {
+          const noteObj = PIANO_NOTES.find((n) => n.id === noteId);
+          if (noteObj) {
+            playPianoTone(noteObj.freq, 0.42);
+            flashPressedKey(noteId);
+          }
+          if (idx === song.notes.length - 1) {
+            setTimeout(updatePianoHighlight, 450);
+          }
+        }, idx * 360);
+        pnState.previewTimers.push(timer);
+      });
+    }
+
+    function resetPianoGame() {
+      clearSongPreviewTimers();
+      pnState.score = 0;
+      pnState.streak = 0;
+      pnState.stepIndex = 0;
+      updatePianoHud();
+      updatePianoHighlight();
+    }
+
+    /* ==========================================================
+       משחק: עכבר בורח מחתול - בריחת העכבר (Mouse Escape)
+       ========================================================== */
+    const msCanvas = document.getElementById('ms-canvas');
+    const msCtx = msCanvas.getContext('2d');
+    const msScoreEl = document.getElementById('ms-score');
+    const msBestEl = document.getElementById('ms-best');
+    const msLivesEl = document.getElementById('ms-lives');
+    const msLevelEl = document.getElementById('ms-level');
+    const msOverlayEl = document.getElementById('ms-overlay');
+    const msOverlayTitleEl = document.getElementById('ms-overlay-title');
+    const msOverlayDescEl = document.getElementById('ms-overlay-desc');
+    const msStartBtnEl = document.getElementById('ms-start-btn');
+
+    let msBestScore = safeGetStorage('nexus_mouse_best');
+    msBestEl.textContent = msBestScore;
+
+    const msState = {
+      running: false,
+      gameOver: false,
+      score: 0,
+      lives: 3,
+      level: 1,
+      turboTimer: 0,
+      invulnTimer: 0,
+      pointerActive: false,
+      pointerX: 450,
+      pointerY: 220,
+      mouse: {
+        x: 450,
+        y: 220,
+        r: 20,
+        speed: 5.5,
+        facing: 1
+      },
+      cats: [],
+      cheeses: [],
+      traps: [],
+      particles: [],
+      popups: []
+    };
+
+    function updateMouseHud() {
+      msScoreEl.textContent = msState.score;
+      msLevelEl.textContent = msState.level;
+      msLivesEl.textContent = msState.lives > 0 ? '❤️'.repeat(msState.lives) : '💀';
+    }
+
+    function showMouseOverlay(title, desc, btnText = 'שחק שוב') {
+      msOverlayTitleEl.textContent = title;
+      msOverlayDescEl.textContent = desc;
+      msStartBtnEl.textContent = btnText;
+      msOverlayEl.classList.remove('hidden');
+    }
+
+    function hideMouseOverlay() {
+      msOverlayEl.classList.add('hidden');
+    }
+
+    function createCat(speedBoost = 0) {
+      const edge = Math.floor(Math.random() * 4);
+      let x = 50;
+      let y = 50;
+      if (edge === 0) {
+        x = 40 + Math.random() * (msCanvas.width - 80);
+        y = 35;
+      } else if (edge === 1) {
+        x = msCanvas.width - 40;
+        y = 40 + Math.random() * (msCanvas.height - 80);
+      } else if (edge === 2) {
+        x = 40 + Math.random() * (msCanvas.width - 80);
+        y = msCanvas.height - 35;
+      } else {
+        x = 40;
+        y = 40 + Math.random() * (msCanvas.height - 80);
+      }
+
+      return {
+        x,
+        y,
+        r: 24,
+        speed: 2.35 + speedBoost + Math.random() * 0.4,
+        dashCooldown: 150 + Math.floor(Math.random() * 120),
+        dashTimer: 0,
+        vx: 0,
+        vy: 0
+      };
+    }
+
+    function spawnMouseCheese() {
+      const roll = Math.random();
+      let kind = 'cheese';
+      let emoji = '🧀';
+      if (roll < 0.14) {
+        kind = 'gold';
+        emoji = '👑';
+      } else if (roll < 0.25) {
+        kind = 'chili';
+        emoji = '🌶️';
+      }
+
+      msState.cheeses.push({
+        kind,
+        emoji,
+        x: 45 + Math.random() * (msCanvas.width - 90),
+        y: 45 + Math.random() * (msCanvas.height - 90),
+        r: 18,
+        pulse: Math.random() * Math.PI * 2
+      });
+    }
+
+    function spawnMouseTrap() {
+      let tx = 100;
+      let ty = 100;
+      for (let attempt = 0; attempt < 15; attempt++) {
+        tx = 60 + Math.random() * (msCanvas.width - 120);
+        ty = 60 + Math.random() * (msCanvas.height - 120);
+        const distToMouse = Math.hypot(tx - msState.mouse.x, ty - msState.mouse.y);
+        if (distToMouse > 135) break;
+      }
+      msState.traps.push({
+        x: tx,
+        y: ty,
+        r: 17
+      });
+    }
+
+    function initMouseEntities() {
+      msState.mouse.x = msCanvas.width / 2;
+      msState.mouse.y = msCanvas.height / 2;
+      msState.mouse.facing = 1;
+      msState.cats = [createCat(0)];
+      msState.cheeses = [];
+      msState.traps = [];
+      msState.particles = [];
+      msState.popups = [];
+
+      for (let i = 0; i < 4; i++) {
+        spawnMouseCheese();
+      }
+      for (let i = 0; i < 2; i++) {
+        spawnMouseTrap();
+      }
+    }
+
+    function resetMouseGame() {
+      msState.running = false;
+      msState.gameOver = false;
+      msState.score = 0;
+      msState.lives = 3;
+      msState.level = 1;
+      msState.turboTimer = 0;
+      msState.invulnTimer = 0;
+      msState.pointerActive = false;
+      initMouseEntities();
+      updateMouseHud();
+      showMouseOverlay(
+        'מוכנים לברוח מהחתול?',
+        'הזיזו את העכבר בעזרת מקשי החצים (↑ ↓ ← →) או W / A / S / D, או גררו/לחצו עם העכבר/מגע. אספו 🧀 גבינות (+10), 👑 גבינת זהב (+50) ו-🌶️ טורבו, והתרחקו מ-🐱 החתולים!',
+        'התחל לברוח'
+      );
+      drawMouseScene();
+    }
+
+    function startMouseGame() {
+      if (msState.gameOver || msState.lives <= 0) {
+        msState.score = 0;
+        msState.lives = 3;
+        msState.level = 1;
+        msState.turboTimer = 0;
+        msState.invulnTimer = 0;
+        initMouseEntities();
+      }
+      msState.gameOver = false;
+      msState.running = true;
+      updateMouseHud();
+      hideMouseOverlay();
+    }
+
+    function spawnMouseParticles(x, y, color, count = 14) {
+      for (let i = 0; i < count; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const spd = Math.random() * 4 + 1;
+        msState.particles.push({
+          x,
+          y,
+          vx: Math.cos(angle) * spd,
+          vy: Math.sin(angle) * spd,
+          size: Math.random() * 4 + 2,
+          alpha: 1,
+          color
+        });
+      }
+    }
+
+    function spawnMousePopup(x, y, text, color) {
+      msState.popups.push({
+        x,
+        y,
+        text,
+        color,
+        alpha: 1
+      });
+    }
+
+    function hitMousePlayer(reasonText) {
+      if (msState.invulnTimer > 0) return;
+
+      msState.lives -= 1;
+      msState.invulnTimer = 85;
+      spawnMouseParticles(msState.mouse.x, msState.mouse.y, '#f43f5e', 22);
+      spawnMousePopup(msState.mouse.x, msState.mouse.y - 18, reasonText, '#fb7185');
+      updateMouseHud();
+
+      if (msState.lives <= 0) {
+        msState.running = false;
+        msState.gameOver = true;
+        if (msState.score > msBestScore) {
+          msBestScore = msState.score;
+          safeSetStorage('nexus_mouse_best', msBestScore);
+          msBestEl.textContent = msBestScore;
+        }
+        showMouseOverlay(
+          'החתול תפס את העכבר!',
+          `צברתם ${msState.score} נקודות והגעתם לשלב ${msState.level}! שיא אישי: ${msBestScore}`,
+          'ברח שוב'
+        );
+      }
+    }
+
+    function updateMouseGame() {
+      for (const pt of msState.particles) {
+        pt.x += pt.vx;
+        pt.y += pt.vy;
+        pt.alpha -= 0.03;
+      }
+      msState.particles = msState.particles.filter((pt) => pt.alpha > 0);
+
+      for (const pop of msState.popups) {
+        pop.y -= 1.25;
+        pop.alpha -= 0.025;
+      }
+      msState.popups = msState.popups.filter((pop) => pop.alpha > 0);
+
+      for (const ch of msState.cheeses) {
+        ch.pulse += 0.08;
+      }
+
+      if (!msState.running) return;
+
+      const m = msState.mouse;
+      if (msState.turboTimer > 0) msState.turboTimer--;
+      if (msState.invulnTimer > 0) msState.invulnTimer--;
+
+      const currentSpeed = msState.turboTimer > 0 ? m.speed * 1.55 : m.speed;
+      let dx = 0;
+      let dy = 0;
+
+      if (keys.left) dx -= 1;
+      if (keys.right) dx += 1;
+      if (keys.up) dy -= 1;
+      if (keys.down) dy += 1;
+
+      if (dx !== 0 || dy !== 0) {
+        const len = Math.hypot(dx, dy);
+        m.x += (dx / len) * currentSpeed;
+        m.y += (dy / len) * currentSpeed;
+        if (dx !== 0) m.facing = dx > 0 ? 1 : -1;
+      } else if (msState.pointerActive) {
+        const pdx = msState.pointerX - m.x;
+        const pdy = msState.pointerY - m.y;
+        const dist = Math.hypot(pdx, pdy);
+        if (dist > 4) {
+          const step = Math.min(dist, currentSpeed * 1.18);
+          m.x += (pdx / dist) * step;
+          m.y += (pdy / dist) * step;
+          if (Math.abs(pdx) > 2) m.facing = pdx > 0 ? 1 : -1;
+        }
+      }
+
+      m.x = Math.max(26, Math.min(msCanvas.width - 26, m.x));
+      m.y = Math.max(26, Math.min(msCanvas.height - 26, m.y));
+
+      for (let i = msState.cheeses.length - 1; i >= 0; i--) {
+        const ch = msState.cheeses[i];
+        const dist = Math.hypot(m.x - ch.x, m.y - ch.y);
+        if (dist < m.r + ch.r) {
+          if (ch.kind === 'cheese') {
+            msState.score += 10;
+            spawnMouseParticles(ch.x, ch.y, '#facc15', 12);
+            spawnMousePopup(ch.x, ch.y - 12, '+10', '#fde047');
+          } else if (ch.kind === 'gold') {
+            msState.score += 50;
+            spawnMouseParticles(ch.x, ch.y, '#f59e0b', 20);
+            spawnMousePopup(ch.x, ch.y - 12, 'גבינת זהב! +50', '#fbbf24');
+          } else if (ch.kind === 'chili') {
+            msState.score += 20;
+            msState.turboTimer = 260;
+            spawnMouseParticles(ch.x, ch.y, '#22c55e', 16);
+            spawnMousePopup(ch.x, ch.y - 12, 'ספרינט טורבו! +20', '#4ade80');
+          }
+
+          msState.cheeses.splice(i, 1);
+          spawnMouseCheese();
+
+          const newLevel = Math.floor(msState.score / 80) + 1;
+          if (newLevel > msState.level) {
+            msState.level = newLevel;
+            spawnMousePopup(m.x, m.y - 30, `שלב ${msState.level}!`, '#38bdf8');
+            if (msState.cats.length < 4 && msState.level % 2 === 0) {
+              msState.cats.push(createCat((msState.level - 1) * 0.22));
+            }
+            if (msState.traps.length < 6) {
+              spawnMouseTrap();
+            }
+          }
+
+          updateMouseHud();
+        }
+      }
+
+      const levelSpeedBonus = Math.min(2.2, (msState.level - 1) * 0.24);
+      for (let i = 0; i < msState.cats.length; i++) {
+        const cat = msState.cats[i];
+        const toMouseX = m.x - cat.x;
+        const toMouseY = m.y - cat.y;
+        const dist = Math.hypot(toMouseX, toMouseY) || 1;
+
+        if (cat.dashTimer > 0) {
+          cat.dashTimer--;
+          cat.x += cat.vx;
+          cat.y += cat.vy;
+        } else {
+          const spd = cat.speed + levelSpeedBonus;
+          cat.x += (toMouseX / dist) * spd;
+          cat.y += (toMouseY / dist) * spd;
+
+          cat.dashCooldown--;
+          if (cat.dashCooldown <= 0 && dist < 260) {
+            cat.dashTimer = 22;
+            cat.vx = (toMouseX / dist) * (spd * 2.1);
+            cat.vy = (toMouseY / dist) * (spd * 2.1);
+            cat.dashCooldown = 170 + Math.floor(Math.random() * 90);
+          }
+        }
+
+        for (let j = i + 1; j < msState.cats.length; j++) {
+          const other = msState.cats[j];
+          const cdx = cat.x - other.x;
+          const cdy = cat.y - other.y;
+          const cdist = Math.hypot(cdx, cdy);
+          if (cdist > 0 && cdist < 48) {
+            cat.x += (cdx / cdist) * 1.5;
+            cat.y += (cdy / cdist) * 1.5;
+          }
+        }
+
+        cat.x = Math.max(26, Math.min(msCanvas.width - 26, cat.x));
+        cat.y = Math.max(26, Math.min(msCanvas.height - 26, cat.y));
+
+        if (Math.hypot(m.x - cat.x, m.y - cat.y) < m.r + cat.r - 6) {
+          hitMousePlayer('נשרטת! -1 ❤️');
+          cat.x -= (toMouseX / dist) * 75;
+          cat.y -= (toMouseY / dist) * 75;
+        }
+      }
+
+      for (let i = msState.traps.length - 1; i >= 0; i--) {
+        const tr = msState.traps[i];
+        if (Math.hypot(m.x - tr.x, m.y - tr.y) < m.r + tr.r - 5) {
+          hitMousePlayer('מלכודת! -1 ❤️');
+          msState.traps.splice(i, 1);
+          spawnMouseTrap();
+          break;
+        }
+      }
+    }
+
+    function drawMouseScene() {
+      msCtx.clearRect(0, 0, msCanvas.width, msCanvas.height);
+
+      const bg = msCtx.createLinearGradient(0, 0, msCanvas.width, msCanvas.height);
+      bg.addColorStop(0, '#0a131f');
+      bg.addColorStop(0.5, '#0f1c2e');
+      bg.addColorStop(1, '#0b1622');
+      msCtx.fillStyle = bg;
+      msCtx.fillRect(0, 0, msCanvas.width, msCanvas.height);
+
+      msCtx.strokeStyle = 'rgba(34, 197, 94, 0.08)';
+      msCtx.lineWidth = 1;
+      for (let x = 0; x < msCanvas.width; x += 50) {
+        msCtx.beginPath();
+        msCtx.moveTo(x, 0);
+        msCtx.lineTo(x, msCanvas.height);
+        msCtx.stroke();
+      }
+      for (let y = 0; y < msCanvas.height; y += 50) {
+        msCtx.beginPath();
+        msCtx.moveTo(0, y);
+        msCtx.lineTo(msCanvas.width, y);
+        msCtx.stroke();
+      }
+
+      msCtx.strokeStyle = msState.turboTimer > 0 ? 'rgba(74, 222, 128, 0.5)' : 'rgba(6, 182, 212, 0.25)';
+      msCtx.lineWidth = 4;
+      msCtx.strokeRect(6, 6, msCanvas.width - 12, msCanvas.height - 12);
+
+      for (const tr of msState.traps) {
+        msCtx.save();
+        msCtx.beginPath();
+        msCtx.arc(tr.x, tr.y, 19, 0, Math.PI * 2);
+        msCtx.fillStyle = 'rgba(244, 63, 94, 0.14)';
+        msCtx.fill();
+        msCtx.font = '26px sans-serif';
+        msCtx.textAlign = 'center';
+        msCtx.textBaseline = 'middle';
+        msCtx.fillText('🪤', tr.x, tr.y);
+        msCtx.restore();
+      }
+
+      for (const ch of msState.cheeses) {
+        const scale = 1 + Math.sin(ch.pulse) * 0.08;
+        msCtx.save();
+        msCtx.translate(ch.x, ch.y);
+        msCtx.scale(scale, scale);
+        msCtx.shadowColor = ch.kind === 'gold' ? '#fbbf24' : ch.kind === 'chili' ? '#22c55e' : '#facc15';
+        msCtx.shadowBlur = 12;
+        msCtx.font = '28px sans-serif';
+        msCtx.textAlign = 'center';
+        msCtx.textBaseline = 'middle';
+        msCtx.fillText(ch.emoji, 0, 0);
+        msCtx.restore();
+      }
+
+      const m = msState.mouse;
+      const blink = msState.invulnTimer > 0 && Math.floor(msState.invulnTimer / 5) % 2 === 0;
+      if (!blink) {
+        msCtx.save();
+        msCtx.translate(m.x, m.y);
+        msCtx.beginPath();
+        msCtx.arc(0, 0, 22, 0, Math.PI * 2);
+        msCtx.fillStyle = msState.turboTimer > 0 ? 'rgba(34, 197, 94, 0.28)' : 'rgba(56, 189, 248, 0.22)';
+        msCtx.fill();
+        msCtx.lineWidth = 2;
+        msCtx.strokeStyle = msState.turboTimer > 0 ? '#4ade80' : '#38bdf8';
+        msCtx.stroke();
+
+        msCtx.scale(m.facing, 1);
+        msCtx.font = '30px sans-serif';
+        msCtx.textAlign = 'center';
+        msCtx.textBaseline = 'middle';
+        msCtx.fillText('🐭', 0, 1);
+        msCtx.restore();
+      }
+
+      for (const cat of msState.cats) {
+        msCtx.save();
+        msCtx.translate(cat.x, cat.y);
+        msCtx.beginPath();
+        msCtx.arc(0, 0, 25, 0, Math.PI * 2);
+        msCtx.fillStyle = cat.dashTimer > 0 ? 'rgba(244, 63, 94, 0.35)' : 'rgba(236, 72, 153, 0.18)';
+        msCtx.fill();
+        msCtx.lineWidth = 2;
+        msCtx.strokeStyle = cat.dashTimer > 0 ? '#fb7185' : '#f472b6';
+        msCtx.stroke();
+
+        msCtx.font = '34px sans-serif';
+        msCtx.textAlign = 'center';
+        msCtx.textBaseline = 'middle';
+        msCtx.fillText('🐱', 0, 1);
+        msCtx.restore();
+      }
+
+      for (const pt of msState.particles) {
+        msCtx.save();
+        msCtx.globalAlpha = Math.max(0, pt.alpha);
+        msCtx.fillStyle = pt.color;
+        msCtx.fillRect(pt.x, pt.y, pt.size, pt.size);
+        msCtx.restore();
+      }
+
+      for (const pop of msState.popups) {
+        msCtx.save();
+        msCtx.globalAlpha = Math.max(0, pop.alpha);
+        msCtx.font = 'bold 17px system-ui, sans-serif';
+        msCtx.fillStyle = pop.color;
+        msCtx.textAlign = 'center';
+        msCtx.fillText(pop.text, pop.x, pop.y);
+        msCtx.restore();
+      }
+    }
+
+    const msWrap = document.getElementById('ms-wrap');
+    function updateMousePointerPos(clientX, clientY) {
+      const rect = msCanvas.getBoundingClientRect();
+      const scaleX = msCanvas.width / rect.width;
+      const scaleY = msCanvas.height / rect.height;
+      msState.pointerX = (clientX - rect.left) * scaleX;
+      msState.pointerY = (clientY - rect.top) * scaleY;
+    }
+
+    msWrap.addEventListener('pointerdown', (e) => {
+      if (e.target.closest('button')) return;
+      msState.pointerActive = true;
+      updateMousePointerPos(e.clientX, e.clientY);
+    });
+
+    /* ==========================================================
+       משחק: אכילת פיצה - זוללי הפיצה (Pizza Feast)
+       ========================================================== */
+    const pzCanvas = document.getElementById('pz-canvas');
+    const pzCtx = pzCanvas.getContext('2d');
+    const pzScoreEl = document.getElementById('pz-score');
+    const pzBestEl = document.getElementById('pz-best');
+    const pzLivesEl = document.getElementById('pz-lives');
+    const pzComboEl = document.getElementById('pz-combo');
+    const pzOverlayEl = document.getElementById('pz-overlay');
+    const pzOverlayTitleEl = document.getElementById('pz-overlay-title');
+    const pzOverlayDescEl = document.getElementById('pz-overlay-desc');
+    const pzStartBtnEl = document.getElementById('pz-start-btn');
+
+    let pzBestScore = safeGetStorage('nexus_pizza_best');
+    pzBestEl.textContent = pzBestScore;
+
+    const pzState = {
+      running: false,
+      gameOver: false,
+      score: 0,
+      lives: 3,
+      streak: 0,
+      multiplier: 1,
+      turboTimer: 0,
+      spawnTimer: 20,
+      pointerActive: false,
+      pointerTargetX: 450,
+      player: {
+        x: 410,
+        y: 374,
+        w: 84,
+        h: 48,
+        speed: 8.2,
+        chompTimer: 0
+      },
+      items: [],
+      particles: [],
+      popups: []
+    };
+
+    function getPizzaMultiplier() {
+      return Math.min(4, Math.floor(pzState.streak / 3) + 1);
+    }
+
+    function updatePizzaHud() {
+      pzScoreEl.textContent = pzState.score;
+      pzLivesEl.textContent = pzState.lives > 0 ? '❤️'.repeat(pzState.lives) : '💀';
+      pzComboEl.textContent = `x${pzState.multiplier}`;
+    }
+
+    function showPizzaOverlay(title, desc, btnText = 'שחק שוב') {
+      pzOverlayTitleEl.textContent = title;
+      pzOverlayDescEl.textContent = desc;
+      pzStartBtnEl.textContent = btnText;
+      pzOverlayEl.classList.remove('hidden');
+    }
+
+    function hidePizzaOverlay() {
+      pzOverlayEl.classList.add('hidden');
+    }
+
+    function resetPizzaGame() {
+      pzState.running = false;
+      pzState.gameOver = false;
+      pzState.score = 0;
+      pzState.lives = 3;
+      pzState.streak = 0;
+      pzState.multiplier = 1;
+      pzState.turboTimer = 0;
+      pzState.spawnTimer = 20;
+      pzState.pointerActive = false;
+      pzState.player.x = pzCanvas.width / 2 - pzState.player.w / 2;
+      pzState.player.chompTimer = 0;
+      pzState.items = [];
+      pzState.particles = [];
+      pzState.popups = [];
+      updatePizzaHud();
+      showPizzaOverlay(
+        'מוכנים למשתת פיצה?',
+        'הזיזו בעזרת החצים (← →) או A / D, או גררו עם העכבר/מגע. תפסו 🍕 (+10), 👑 פיצה מלכותית (+50) ו-🌶️ טורבו, והתחמקו מ-💣 פצצות!',
+        'התחל לאכול פיצה'
+      );
+      drawPizzaScene();
+    }
+
+    function startPizzaGame() {
+      if (pzState.gameOver || pzState.lives <= 0) {
+        pzState.score = 0;
+        pzState.lives = 3;
+        pzState.streak = 0;
+        pzState.multiplier = 1;
+        pzState.turboTimer = 0;
+        pzState.spawnTimer = 18;
+        pzState.player.x = pzCanvas.width / 2 - pzState.player.w / 2;
+        pzState.player.chompTimer = 0;
+        pzState.items = [];
+        pzState.particles = [];
+        pzState.popups = [];
+      }
+      pzState.gameOver = false;
+      pzState.running = true;
+      updatePizzaHud();
+      hidePizzaOverlay();
+    }
+
+    function spawnPizzaParticles(x, y, color, count = 14) {
+      for (let i = 0; i < count; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const spd = Math.random() * 4.5 + 1.2;
+        pzState.particles.push({
+          x,
+          y,
+          vx: Math.cos(angle) * spd,
+          vy: Math.sin(angle) * spd - 1.5,
+          size: Math.random() * 4.5 + 2,
+          alpha: 1,
+          color
+        });
+      }
+    }
+
+    function spawnPizzaPopup(x, y, text, color) {
+      pzState.popups.push({
+        x,
+        y,
+        text,
+        color,
+        alpha: 1
+      });
+    }
+
+    function spawnPizzaItem() {
+      const roll = Math.random();
+      const difficultyBoost = Math.min(3.5, pzState.score / 220);
+      let kind = 'pizza';
+      let emoji = '🍕';
+      let baseSpeed = 3.3 + difficultyBoost + Math.random() * 1.4;
+
+      if (roll < 0.2) {
+        kind = 'bomb';
+        emoji = '💣';
+        baseSpeed += 0.5;
+      } else if (roll < 0.3) {
+        kind = 'gold';
+        emoji = '👑';
+        baseSpeed += 0.9;
+      } else if (roll < 0.39) {
+        kind = 'chili';
+        emoji = '🌶️';
+        baseSpeed += 0.7;
+      }
+
+      pzState.items.push({
+        kind,
+        emoji,
+        x: 36 + Math.random() * (pzCanvas.width - 72),
+        y: -30,
+        r: 22,
+        vy: baseSpeed,
+        rot: (Math.random() - 0.5) * 0.35,
+        vRot: (Math.random() - 0.5) * 0.06
+      });
+    }
+
+    function finishPizzaGame() {
+      pzState.running = false;
+      pzState.gameOver = true;
+      if (pzState.score > pzBestScore) {
+        pzBestScore = pzState.score;
+        safeSetStorage('nexus_pizza_best', pzBestScore);
+        pzBestEl.textContent = pzBestScore;
+      }
+      showPizzaOverlay(
+        'הבטן התפוצצה!',
+        `אכלתם לניקוד של ${pzState.score} נקודות! שיא אישי: ${pzBestScore}`,
+        'אכול שוב'
+      );
+    }
+
+    function updatePizzaGame() {
+      for (const pt of pzState.particles) {
+        pt.x += pt.vx;
+        pt.y += pt.vy;
+        pt.vy += 0.14;
+        pt.alpha -= 0.03;
+      }
+      pzState.particles = pzState.particles.filter((pt) => pt.alpha > 0);
+
+      for (const pop of pzState.popups) {
+        pop.y -= 1.35;
+        pop.alpha -= 0.025;
+      }
+      pzState.popups = pzState.popups.filter((pop) => pop.alpha > 0);
+
+      if (!pzState.running) return;
+
+      const p = pzState.player;
+      if (p.chompTimer > 0) p.chompTimer--;
+      if (pzState.turboTimer > 0) pzState.turboTimer--;
+
+      const moveSpeed = pzState.turboTimer > 0 ? p.speed * 1.55 : p.speed;
+
+      if (keys.left) p.x -= moveSpeed;
+      if (keys.right) p.x += moveSpeed;
+
+      if (pzState.pointerActive) {
+        const targetLeft = pzState.pointerTargetX - p.w / 2;
+        p.x += (targetLeft - p.x) * 0.24;
+      }
+
+      p.x = Math.max(12, Math.min(pzCanvas.width - p.w - 12, p.x));
+
+      pzState.spawnTimer--;
+      if (pzState.spawnTimer <= 0) {
+        spawnPizzaItem();
+        const minInterval = Math.max(18, 46 - Math.floor(pzState.score / 35));
+        pzState.spawnTimer = minInterval + Math.floor(Math.random() * 14);
+      }
+
+      const pxCenter = p.x + p.w / 2;
+      const pyCenter = p.y + p.h / 2;
+
+      for (let i = pzState.items.length - 1; i >= 0; i--) {
+        const item = pzState.items[i];
+        item.y += item.vy;
+        item.rot += item.vRot;
+
+        const hitX = Math.abs(item.x - pxCenter) < p.w / 2 + item.r * 0.72;
+        const hitY = Math.abs(item.y - pyCenter) < p.h / 2 + item.r * 0.72;
+
+        if (hitX && hitY) {
+          p.chompTimer = 14;
+
+          if (item.kind === 'pizza') {
+            pzState.streak += 1;
+            pzState.multiplier = getPizzaMultiplier();
+            const pts = 10 * pzState.multiplier;
+            pzState.score += pts;
+            spawnPizzaParticles(item.x, item.y, '#f59e0b', 14);
+            spawnPizzaPopup(item.x, item.y - 12, `+${pts}`, '#fbbf24');
+          } else if (item.kind === 'gold') {
+            pzState.streak += 2;
+            pzState.multiplier = getPizzaMultiplier();
+            const pts = 50 * pzState.multiplier;
+            pzState.score += pts;
+            spawnPizzaParticles(item.x, item.y, '#fde047', 22);
+            spawnPizzaPopup(item.x, item.y - 12, `מלכותי! +${pts}`, '#fef08a');
+          } else if (item.kind === 'chili') {
+            pzState.turboTimer = 300;
+            pzState.streak += 1;
+            pzState.multiplier = getPizzaMultiplier();
+            const pts = 20 * pzState.multiplier;
+            pzState.score += pts;
+            spawnPizzaParticles(item.x, item.y, '#22c55e', 16);
+            spawnPizzaPopup(item.x, item.y - 12, `טורבו! +${pts}`, '#4ade80');
+          } else if (item.kind === 'bomb') {
+            pzState.lives -= 1;
+            pzState.streak = 0;
+            pzState.multiplier = 1;
+            spawnPizzaParticles(item.x, item.y, '#f43f5e', 24);
+            spawnPizzaPopup(item.x, item.y - 12, 'בום! -1 ❤️', '#fb7185');
+            updatePizzaHud();
+            pzState.items.splice(i, 1);
+            if (pzState.lives <= 0) {
+              finishPizzaGame();
+              return;
+            }
+            continue;
+          }
+
+          updatePizzaHud();
+          pzState.items.splice(i, 1);
+          continue;
+        }
+
+        if (item.y - item.r > pzCanvas.height - 26) {
+          if (item.kind === 'pizza' || item.kind === 'gold') {
+            pzState.streak = 0;
+            pzState.multiplier = 1;
+            updatePizzaHud();
+          }
+          pzState.items.splice(i, 1);
+        }
+      }
+    }
+
+    function drawPizzaScene() {
+      pzCtx.clearRect(0, 0, pzCanvas.width, pzCanvas.height);
+
+      const bg = pzCtx.createLinearGradient(0, 0, 0, pzCanvas.height);
+      bg.addColorStop(0, '#120b09');
+      bg.addColorStop(0.65, '#1d1014');
+      bg.addColorStop(1, '#120918');
+      pzCtx.fillStyle = bg;
+      pzCtx.fillRect(0, 0, pzCanvas.width, pzCanvas.height);
+
+      pzCtx.strokeStyle = 'rgba(245, 158, 11, 0.08)';
+      pzCtx.lineWidth = 1;
+      for (let x = 0; x < pzCanvas.width; x += 45) {
+        pzCtx.beginPath();
+        pzCtx.moveTo(x, 0);
+        pzCtx.lineTo(x, pzCanvas.height);
+        pzCtx.stroke();
+      }
+      for (let y = 0; y < pzCanvas.height; y += 45) {
+        pzCtx.beginPath();
+        pzCtx.moveTo(0, y);
+        pzCtx.lineTo(pzCanvas.width, y);
+        pzCtx.stroke();
+      }
+
+      const floorY = pzCanvas.height - 32;
+      pzCtx.fillStyle = '#0d080a';
+      pzCtx.fillRect(0, floorY, pzCanvas.width, 32);
+      pzCtx.save();
+      pzCtx.shadowColor = pzState.turboTimer > 0 ? '#22c55e' : '#f59e0b';
+      pzCtx.shadowBlur = 12;
+      pzCtx.strokeStyle = pzState.turboTimer > 0 ? '#4ade80' : '#f59e0b';
+      pzCtx.lineWidth = 3;
+      pzCtx.beginPath();
+      pzCtx.moveTo(0, floorY);
+      pzCtx.lineTo(pzCanvas.width, floorY);
+      pzCtx.stroke();
+      pzCtx.restore();
+
+      for (const item of pzState.items) {
+        pzCtx.save();
+        pzCtx.translate(item.x, item.y);
+        pzCtx.rotate(item.rot);
+        pzCtx.shadowColor =
+          item.kind === 'bomb' ? '#f43f5e' : item.kind === 'gold' ? '#fde047' : item.kind === 'chili' ? '#22c55e' : '#f59e0b';
+        pzCtx.shadowBlur = 12;
+        pzCtx.font = '34px sans-serif';
+        pzCtx.textAlign = 'center';
+        pzCtx.textBaseline = 'middle';
+        pzCtx.fillText(item.emoji, 0, 0);
+        pzCtx.restore();
+      }
+
+      const p = pzState.player;
+      const isTurbo = pzState.turboTimer > 0;
+      pzCtx.save();
+      pzCtx.shadowColor = isTurbo ? '#22c55e' : '#f59e0b';
+      pzCtx.shadowBlur = 16;
+      pzCtx.fillStyle = isTurbo ? '#064e3b' : '#29150c';
+      pzCtx.strokeStyle = isTurbo ? '#4ade80' : '#fbbf24';
+      pzCtx.lineWidth = 3;
+      pzCtx.beginPath();
+      if (pzCtx.roundRect) {
+        pzCtx.roundRect(p.x, p.y, p.w, p.h, 16);
+      } else {
+        pzCtx.rect(p.x, p.y, p.w, p.h);
+      }
+      pzCtx.fill();
+      pzCtx.stroke();
+      pzCtx.shadowBlur = 0;
+
+      pzCtx.font = '30px sans-serif';
+      pzCtx.textAlign = 'center';
+      pzCtx.textBaseline = 'middle';
+      const face = p.chompTimer > 0 ? '🍕' : isTurbo ? '🤩' : '😋';
+      pzCtx.fillText(face, p.x + p.w / 2, p.y + p.h / 2 + 2);
+      pzCtx.restore();
+
+      for (const pt of pzState.particles) {
+        pzCtx.save();
+        pzCtx.globalAlpha = Math.max(0, pt.alpha);
+        pzCtx.fillStyle = pt.color;
+        pzCtx.fillRect(pt.x, pt.y, pt.size, pt.size);
+        pzCtx.restore();
+      }
+
+      for (const pop of pzState.popups) {
+        pzCtx.save();
+        pzCtx.globalAlpha = Math.max(0, pop.alpha);
+        pzCtx.font = 'bold 17px system-ui, sans-serif';
+        pzCtx.fillStyle = pop.color;
+        pzCtx.textAlign = 'center';
+        pzCtx.fillText(pop.text, pop.x, pop.y);
+        pzCtx.restore();
+      }
+    }
+
+    const pzWrap = document.getElementById('pz-wrap');
+    function updatePizzaPointerPos(clientX) {
+      const rect = pzCanvas.getBoundingClientRect();
+      const scaleX = pzCanvas.width / rect.width;
+      pzState.pointerTargetX = (clientX - rect.left) * scaleX;
+    }
+
+    pzWrap.addEventListener('pointerdown', (e) => {
+      if (e.target.closest('button')) return;
+      pzState.pointerActive = true;
+      updatePizzaPointerPos(e.clientX);
+    });
+
+    /* ==========================================================
+       משחק: יריות בחלל - להבות החלל (Space Shooter)
+       ========================================================== */
+    const spCanvas = document.getElementById('sp-canvas');
+    const spCtx = spCanvas.getContext('2d');
+    const spScoreEl = document.getElementById('sp-score');
+    const spBestEl = document.getElementById('sp-best');
+    const spLivesEl = document.getElementById('sp-lives');
+    const spWaveEl = document.getElementById('sp-wave');
+    const spOverlayEl = document.getElementById('sp-overlay');
+    const spOverlayTitleEl = document.getElementById('sp-overlay-title');
+    const spOverlayDescEl = document.getElementById('sp-overlay-desc');
+    const spStartBtnEl = document.getElementById('sp-start-btn');
+
+    let spBestScore = safeGetStorage('nexus_space_best');
+    spBestEl.textContent = spBestScore;
+
+    const spState = {
+      running: false,
+      gameOver: false,
+      score: 0,
+      wave: 1,
+      lives: 3,
+      shootCooldown: 0,
+      enemySpawnTimer: 0,
+      pointerActive: false,
+      pointerTargetX: 450,
+      player: {
+        x: 425,
+        y: 375,
+        w: 50,
+        h: 44,
+        speed: 7.2,
+        tripleTimer: 0,
+        shield: false,
+        invulnTimer: 0
+      },
+      stars: [],
+      bullets: [],
+      enemyBullets: [],
+      enemies: [],
+      powerups: [],
+      particles: []
+    };
+
+    for (let i = 0; i < 85; i++) {
+      spState.stars.push({
+        x: Math.random() * spCanvas.width,
+        y: Math.random() * spCanvas.height,
+        size: Math.random() * 2.2 + 0.6,
+        speed: Math.random() * 2.2 + 0.5,
+        alpha: Math.random() * 0.7 + 0.3
+      });
+    }
+
+    function updateSpaceHud() {
+      spScoreEl.textContent = spState.score;
+      spWaveEl.textContent = spState.wave;
+      spLivesEl.textContent = spState.lives > 0 ? '❤️'.repeat(spState.lives) : '💀';
+    }
+
+    function showSpaceOverlay(title, desc, btnText = 'שחק שוב') {
+      spOverlayTitleEl.textContent = title;
+      spOverlayDescEl.textContent = desc;
+      spStartBtnEl.textContent = btnText;
+      spOverlayEl.classList.remove('hidden');
+    }
+
+    function hideSpaceOverlay() {
+      spOverlayEl.classList.add('hidden');
+    }
+
+    function resetSpaceGame() {
+      spState.running = false;
+      spState.gameOver = false;
+      spState.score = 0;
+      spState.wave = 1;
+      spState.lives = 3;
+      spState.shootCooldown = 0;
+      spState.enemySpawnTimer = 30;
+      spState.pointerActive = false;
+      spState.bullets = [];
+      spState.enemyBullets = [];
+      spState.enemies = [];
+      spState.powerups = [];
+      spState.particles = [];
+      spState.player.x = spCanvas.width / 2 - spState.player.w / 2;
+      spState.player.y = 375;
+      spState.player.tripleTimer = 0;
+      spState.player.shield = false;
+      spState.player.invulnTimer = 0;
+      updateSpaceHud();
+      showSpaceOverlay(
+        'מוכנים להמראה לגלקסיה?',
+        'הזיזו את החללית בעזרת החצים (← →) או A / D, וירו בעזרת מקש Space. אפשר גם לשלוט עם העכבר או מגע!',
+        'התחל קרב חלל'
+      );
+      drawSpaceScene();
+    }
+
+    function startSpaceGame() {
+      if (spState.gameOver || spState.lives <= 0) {
+        spState.score = 0;
+        spState.wave = 1;
+        spState.lives = 3;
+        spState.bullets = [];
+        spState.enemyBullets = [];
+        spState.enemies = [];
+        spState.powerups = [];
+        spState.particles = [];
+        spState.player.x = spCanvas.width / 2 - spState.player.w / 2;
+        spState.player.tripleTimer = 0;
+        spState.player.shield = false;
+        spState.player.invulnTimer = 0;
+      }
+      spState.gameOver = false;
+      spState.running = true;
+      updateSpaceHud();
+      hideSpaceOverlay();
+    }
+
+    function spawnSpaceParticles(x, y, color, count) {
+      for (let i = 0; i < count; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const speed = Math.random() * 4.5 + 1;
+        spState.particles.push({
+          x,
+          y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          size: Math.random() * 4 + 2,
+          alpha: 1,
+          color
+        });
+      }
+    }
+
+    function firePlayerWeapon() {
+      const p = spState.player;
+      const centerX = p.x + p.w / 2;
+      const topY = p.y;
+
+      if (p.tripleTimer > 0) {
+        spState.bullets.push(
+          { x: centerX - 3, y: topY - 6, w: 6, h: 16, vx: 0, vy: -10.5, color: '#38bdf8' },
+          { x: centerX - 16, y: topY + 4, w: 5, h: 14, vx: -1.6, vy: -10, color: '#a78bfa' },
+          { x: centerX + 11, y: topY + 4, w: 5, h: 14, vx: 1.6, vy: -10, color: '#a78bfa' }
+        );
+      } else {
+        spState.bullets.push({
+          x: centerX - 3,
+          y: topY - 4,
+          w: 6,
+          h: 16,
+          vx: 0,
+          vy: -10.5,
+          color: '#06b6d4'
+        });
+      }
+      spState.shootCooldown = 11;
+    }
+
+    function spawnEnemy() {
+      const roll = Math.random();
+      const waveBoost = (spState.wave - 1) * 0.35;
+
+      if (roll < 0.5) {
+        const w = 42;
+        spState.enemies.push({
+          type: 'scout',
+          x: Math.random() * (spCanvas.width - w - 40) + 20,
+          y: -45,
+          w,
+          h: 36,
+          vx: (Math.random() - 0.5) * 2.4,
+          vy: 2.3 + waveBoost,
+          hp: 1,
+          maxHp: 1,
+          points: 10,
+          shootTimer: 90 + Math.random() * 70
+        });
+      } else if (roll < 0.82) {
+        const w = 54;
+        spState.enemies.push({
+          type: 'cruiser',
+          x: Math.random() * (spCanvas.width - w - 40) + 20,
+          y: -55,
+          w,
+          h: 44,
+          vx: (Math.random() < 0.5 ? -1 : 1) * (1.4 + waveBoost * 0.3),
+          vy: 1.45 + waveBoost * 0.5,
+          hp: 3,
+          maxHp: 3,
+          points: 30,
+          shootTimer: 65 + Math.random() * 50
+        });
+      } else {
+        const size = 44 + Math.random() * 16;
+        spState.enemies.push({
+          type: 'asteroid',
+          x: Math.random() * (spCanvas.width - size - 40) + 20,
+          y: -60,
+          w: size,
+          h: size,
+          vx: (Math.random() - 0.5) * 1.8,
+          vy: 2.6 + waveBoost * 0.6,
+          hp: 2,
+          maxHp: 2,
+          points: 20,
+          angle: 0,
+          rotSpeed: (Math.random() - 0.5) * 0.08
+        });
+      }
+    }
+
+    function maybeSpawnPowerup(x, y) {
+      if (Math.random() > 0.22) return;
+      const kind = Math.random() < 0.6 ? 'triple' : 'shield';
+      spState.powerups.push({
+        kind,
+        x: x - 14,
+        y,
+        w: 28,
+        h: 28,
+        vy: 2.4
+      });
+    }
+
+    function rectsOverlap(a, b) {
+      return (
+        a.x < b.x + b.w &&
+        a.x + a.w > b.x &&
+        a.y < b.y + b.h &&
+        a.y + a.h > b.y
+      );
+    }
+
+    function damagePlayer() {
+      const p = spState.player;
+      if (p.invulnTimer > 0) return;
+
+      if (p.shield) {
+        p.shield = false;
+        p.invulnTimer = 45;
+        spawnSpaceParticles(p.x + p.w / 2, p.y + p.h / 2, '#38bdf8', 18);
+        return;
+      }
+
+      spState.lives -= 1;
+      p.invulnTimer = 75;
+      spawnSpaceParticles(p.x + p.w / 2, p.y + p.h / 2, '#ec4899', 22);
+      updateSpaceHud();
+
+      if (spState.lives <= 0) {
+        spState.running = false;
+        spState.gameOver = true;
+        if (spState.score > spBestScore) {
+          spBestScore = spState.score;
+          safeSetStorage('nexus_space_best', spBestScore);
+          spBestEl.textContent = spBestScore;
+        }
+        showSpaceOverlay(
+          'החללית הושמדה!',
+          `ניקוד סופי: ${spState.score} | שלב: ${spState.wave} | שיא אישי: ${spBestScore}`,
+          'שחק שוב'
+        );
+      }
+    }
+
+    function updateSpaceGame() {
+      for (const s of spState.stars) {
+        s.y += s.speed * (spState.running ? 1.4 : 0.5);
+        if (s.y > spCanvas.height) {
+          s.y = 0;
+          s.x = Math.random() * spCanvas.width;
+        }
+      }
+
+      for (const pt of spState.particles) {
+        pt.x += pt.vx;
+        pt.y += pt.vy;
+        pt.alpha -= 0.028;
+      }
+      spState.particles = spState.particles.filter((pt) => pt.alpha > 0);
+
+      if (!spState.running) return;
+
+      const p = spState.player;
+      if (p.tripleTimer > 0) p.tripleTimer--;
+      if (p.invulnTimer > 0) p.invulnTimer--;
+      if (spState.shootCooldown > 0) spState.shootCooldown--;
+
+      spState.wave = Math.floor(spState.score / 150) + 1;
+      spWaveEl.textContent = spState.wave;
+
+      if (keys.left) p.x -= p.speed;
+      if (keys.right) p.x += p.speed;
+
+      if (spState.pointerActive) {
+        const targetLeft = spState.pointerTargetX - p.w / 2;
+        p.x += (targetLeft - p.x) * 0.22;
+      }
+
+      p.x = Math.max(12, Math.min(spCanvas.width - p.w - 12, p.x));
+
+      if ((keys.shoot || spState.pointerActive) && spState.shootCooldown <= 0) {
+        firePlayerWeapon();
+      }
+
+      for (let i = spState.bullets.length - 1; i >= 0; i--) {
+        const b = spState.bullets[i];
+        b.x += b.vx;
+        b.y += b.vy;
+        if (b.y + b.h < 0) {
+          spState.bullets.splice(i, 1);
+        }
+      }
+
+      for (let i = spState.enemyBullets.length - 1; i >= 0; i--) {
+        const eb = spState.enemyBullets[i];
+        eb.x += eb.vx;
+        eb.y += eb.vy;
+
+        if (rectsOverlap(eb, { x: p.x + 6, y: p.y + 6, w: p.w - 12, h: p.h - 12 })) {
+          spState.enemyBullets.splice(i, 1);
+          damagePlayer();
+          continue;
+        }
+
+        if (eb.y > spCanvas.height + 20) {
+          spState.enemyBullets.splice(i, 1);
+        }
+      }
+
+      spState.enemySpawnTimer--;
+      if (spState.enemySpawnTimer <= 0) {
+        spawnEnemy();
+        spState.enemySpawnTimer = Math.max(22, 62 - spState.wave * 4 + Math.random() * 20);
+      }
+
+      for (let i = spState.enemies.length - 1; i >= 0; i--) {
+        const en = spState.enemies[i];
+        en.x += en.vx;
+        en.y += en.vy;
+        if (en.type === 'asteroid') en.angle += en.rotSpeed;
+
+        if (en.x <= 10 || en.x + en.w >= spCanvas.width - 10) {
+          en.vx *= -1;
+        }
+
+        if (en.type === 'scout' || en.type === 'cruiser') {
+          en.shootTimer--;
+          if (en.shootTimer <= 0 && en.y > 20 && en.y < spCanvas.height - 130) {
+            spState.enemyBullets.push({
+              x: en.x + en.w / 2 - 3,
+              y: en.y + en.h,
+              w: 6,
+              h: 14,
+              vx: 0,
+              vy: 5.2 + spState.wave * 0.25
+            });
+            en.shootTimer = en.type === 'cruiser' ? 85 : 135;
+          }
+        }
+
+        let destroyed = false;
+        for (let j = spState.bullets.length - 1; j >= 0; j--) {
+          const b = spState.bullets[j];
+          if (rectsOverlap(b, en)) {
+            spState.bullets.splice(j, 1);
+            en.hp -= 1;
+            spawnSpaceParticles(b.x, b.y, '#38bdf8', 5);
+
+            if (en.hp <= 0) {
+              destroyed = true;
+              spState.score += en.points;
+              updateSpaceHud();
+              spawnSpaceParticles(
+                en.x + en.w / 2,
+                en.y + en.h / 2,
+                en.type === 'cruiser' ? '#f59e0b' : '#ec4899',
+                16
+              );
+              maybeSpawnPowerup(en.x + en.w / 2, en.y + en.h / 2);
+              spState.enemies.splice(i, 1);
+            }
+            break;
+          }
+        }
+        if (destroyed) continue;
+
+        if (rectsOverlap(en, { x: p.x + 6, y: p.y + 6, w: p.w - 12, h: p.h - 12 })) {
+          spawnSpaceParticles(en.x + en.w / 2, en.y + en.h / 2, '#ec4899', 14);
+          spState.enemies.splice(i, 1);
+          damagePlayer();
+          continue;
+        }
+
+        if (en.y > spCanvas.height + 60) {
+          spState.enemies.splice(i, 1);
+        }
+      }
+
+      for (let i = spState.powerups.length - 1; i >= 0; i--) {
+        const pw = spState.powerups[i];
+        pw.y += pw.vy;
+
+        if (rectsOverlap(pw, p)) {
+          if (pw.kind === 'triple') {
+            p.tripleTimer = 420;
+            spawnSpaceParticles(p.x + p.w / 2, p.y, '#a78bfa', 14);
+          } else {
+            p.shield = true;
+            spawnSpaceParticles(p.x + p.w / 2, p.y, '#06b6d4', 14);
+          }
+          spState.score += 15;
+          updateSpaceHud();
+          spState.powerups.splice(i, 1);
+          continue;
+        }
+
+        if (pw.y > spCanvas.height + 30) {
+          spState.powerups.splice(i, 1);
+        }
+      }
+    }
+
+    function drawSpaceScene() {
+      spCtx.clearRect(0, 0, spCanvas.width, spCanvas.height);
+
+      const grad = spCtx.createLinearGradient(0, 0, 0, spCanvas.height);
+      grad.addColorStop(0, '#050814');
+      grad.addColorStop(0.55, '#0b1026');
+      grad.addColorStop(1, '#140c29');
+      spCtx.fillStyle = grad;
+      spCtx.fillRect(0, 0, spCanvas.width, spCanvas.height);
+
+      const neb = spCtx.createRadialGradient(220, 110, 20, 220, 110, 240);
+      neb.addColorStop(0, 'rgba(124, 58, 237, 0.16)');
+      neb.addColorStop(1, 'transparent');
+      spCtx.fillStyle = neb;
+      spCtx.fillRect(0, 0, spCanvas.width, spCanvas.height);
+
+      for (const s of spState.stars) {
+        spCtx.fillStyle = `rgba(248, 250, 252, ${s.alpha})`;
+        spCtx.fillRect(s.x, s.y, s.size, s.size);
+      }
+
+      for (const b of spState.bullets) {
+        spCtx.save();
+        spCtx.shadowColor = b.color;
+        spCtx.shadowBlur = 10;
+        spCtx.fillStyle = b.color;
+        spCtx.fillRect(b.x, b.y, b.w, b.h);
+        spCtx.restore();
+      }
+
+      for (const eb of spState.enemyBullets) {
+        spCtx.save();
+        spCtx.shadowColor = '#f43f5e';
+        spCtx.shadowBlur = 8;
+        spCtx.fillStyle = '#fb7185';
+        spCtx.fillRect(eb.x, eb.y, eb.w, eb.h);
+        spCtx.restore();
+      }
+
+      for (const pw of spState.powerups) {
+        spCtx.save();
+        spCtx.beginPath();
+        spCtx.arc(pw.x + pw.w / 2, pw.y + pw.h / 2, 14, 0, Math.PI * 2);
+        spCtx.fillStyle = pw.kind === 'triple' ? 'rgba(124, 58, 237, 0.35)' : 'rgba(6, 182, 212, 0.35)';
+        spCtx.fill();
+        spCtx.lineWidth = 2;
+        spCtx.strokeStyle = pw.kind === 'triple' ? '#c4b5fd' : '#67e8f9';
+        spCtx.stroke();
+        spCtx.fillStyle = '#fff';
+        spCtx.font = 'bold 14px sans-serif';
+        spCtx.textAlign = 'center';
+        spCtx.textBaseline = 'middle';
+        spCtx.fillText(pw.kind === 'triple' ? '⚡' : '🛡️', pw.x + pw.w / 2, pw.y + pw.h / 2 + 1);
+        spCtx.restore();
+      }
+
+      for (const en of spState.enemies) {
+        spCtx.save();
+        if (en.type === 'scout') {
+          spCtx.fillStyle = '#ec4899';
+          spCtx.strokeStyle = '#fbcfe8';
+          spCtx.lineWidth = 2;
+          spCtx.beginPath();
+          spCtx.moveTo(en.x + en.w / 2, en.y + en.h);
+          spCtx.lineTo(en.x, en.y + 6);
+          spCtx.lineTo(en.x + en.w / 2, en.y + 14);
+          spCtx.lineTo(en.x + en.w, en.y + 6);
+          spCtx.closePath();
+          spCtx.fill();
+          spCtx.stroke();
+        } else if (en.type === 'cruiser') {
+          spCtx.fillStyle = '#f59e0b';
+          spCtx.strokeStyle = '#fde68a';
+          spCtx.lineWidth = 2;
+          spCtx.beginPath();
+          spCtx.moveTo(en.x + 10, en.y);
+          spCtx.lineTo(en.x + en.w - 10, en.y);
+          spCtx.lineTo(en.x + en.w, en.y + en.h * 0.65);
+          spCtx.lineTo(en.x + en.w / 2, en.y + en.h);
+          spCtx.lineTo(en.x, en.y + en.h * 0.65);
+          spCtx.closePath();
+          spCtx.fill();
+          spCtx.stroke();
+
+          spCtx.fillStyle = 'rgba(0,0,0,0.5)';
+          spCtx.fillRect(en.x + 8, en.y - 8, en.w - 16, 4);
+          spCtx.fillStyle = '#22c55e';
+          spCtx.fillRect(en.x + 8, en.y - 8, (en.w - 16) * (en.hp / en.maxHp), 4);
+        } else {
+          spCtx.translate(en.x + en.w / 2, en.y + en.h / 2);
+          spCtx.rotate(en.angle);
+          spCtx.fillStyle = '#475569';
+          spCtx.strokeStyle = '#94a3b8';
+          spCtx.lineWidth = 2;
+          const r = en.w / 2;
+          spCtx.beginPath();
+          for (let k = 0; k < 7; k++) {
+            const a = (k / 7) * Math.PI * 2;
+            const rad = r * (k % 2 === 0 ? 1 : 0.8);
+            const px = Math.cos(a) * rad;
+            const py = Math.sin(a) * rad;
+            if (k === 0) spCtx.moveTo(px, py);
+            else spCtx.lineTo(px, py);
+          }
+          spCtx.closePath();
+          spCtx.fill();
+          spCtx.stroke();
+        }
+        spCtx.restore();
+      }
+
+      const p = spState.player;
+      const blink = p.invulnTimer > 0 && Math.floor(p.invulnTimer / 5) % 2 === 0;
+      if (!blink) {
+        spCtx.save();
+        const flameH = 10 + Math.random() * 8;
+        spCtx.fillStyle = '#06b6d4';
+        spCtx.beginPath();
+        spCtx.moveTo(p.x + p.w / 2 - 8, p.y + p.h - 2);
+        spCtx.lineTo(p.x + p.w / 2, p.y + p.h + flameH);
+        spCtx.lineTo(p.x + p.w / 2 + 8, p.y + p.h - 2);
+        spCtx.closePath();
+        spCtx.fill();
+
+        spCtx.fillStyle = '#7c3aed';
+        spCtx.strokeStyle = '#c4b5fd';
+        spCtx.lineWidth = 2.2;
+        spCtx.beginPath();
+        spCtx.moveTo(p.x + p.w / 2, p.y);
+        spCtx.lineTo(p.x + p.w, p.y + p.h);
+        spCtx.lineTo(p.x + p.w / 2, p.y + p.h - 10);
+        spCtx.lineTo(p.x, p.y + p.h);
+        spCtx.closePath();
+        spCtx.fill();
+        spCtx.stroke();
+
+        spCtx.fillStyle = '#38bdf8';
+        spCtx.beginPath();
+        spCtx.ellipse(p.x + p.w / 2, p.y + 21, 6, 10, 0, 0, Math.PI * 2);
+        spCtx.fill();
+
+        if (p.shield) {
+          spCtx.strokeStyle = '#22d3ee';
+          spCtx.lineWidth = 2.5;
+          spCtx.beginPath();
+          spCtx.arc(p.x + p.w / 2, p.y + p.h / 2, 34, 0, Math.PI * 2);
+          spCtx.stroke();
+        }
+        spCtx.restore();
+      }
+
+      for (const pt of spState.particles) {
+        spCtx.save();
+        spCtx.globalAlpha = Math.max(0, pt.alpha);
+        spCtx.fillStyle = pt.color;
+        spCtx.fillRect(pt.x, pt.y, pt.size, pt.size);
+        spCtx.restore();
+      }
+    }
+
+    const spWrap = document.getElementById('sp-wrap');
+    function updatePointerPos(clientX) {
+      const rect = spCanvas.getBoundingClientRect();
+      const scaleX = spCanvas.width / rect.width;
+      spState.pointerTargetX = (clientX - rect.left) * scaleX;
+    }
+
+    spWrap.addEventListener('pointerdown', (e) => {
+      if (e.target.closest('button')) return;
+      spState.pointerActive = true;
+      updatePointerPos(e.clientX);
+    });
+
+    window.addEventListener('pointermove', (e) => {
+      if (rcPointerDown && activeGameTab === 'racing') {
+        const rect = rcCanvas.getBoundingClientRect();
+        const scaleX = rcCanvas.width / rect.width;
+        setRacingLaneFromX((e.clientX - rect.left) * scaleX);
+      }
+      if (mzState.running || activeGameTab === 'maze') {
+        updateMazeAimPos(e.clientX, e.clientY);
+      }
+      if (spState.pointerActive) {
+        updatePointerPos(e.clientX);
+      }
+      if (pzState.pointerActive) {
+        updatePizzaPointerPos(e.clientX);
+      }
+      if (msState.pointerActive) {
+        updateMousePointerPos(e.clientX, e.clientY);
+      }
+    });
+
+    window.addEventListener('pointerup', () => {
+      rcPointerDown = false;
+      mzState.mouseDown = false;
+      spState.pointerActive = false;
+      pzState.pointerActive = false;
+      msState.pointerActive = false;
+    });
+
+    /* ==========================================================
+       משחק: גאומטרי דש (Geometry Dash)
+       ========================================================== */
+    const canvas = document.getElementById('gd-canvas');
+    const ctx = canvas.getContext('2d');
+    const scoreEl = document.getElementById('gd-score');
+    const bestEl = document.getElementById('gd-best');
+    const overlayEl = document.getElementById('gd-overlay');
+    const overlayTitleEl = document.getElementById('gd-overlay-title');
+    const overlayDescEl = document.getElementById('gd-overlay-desc');
+    const startBtnEl = document.getElementById('gd-start-btn');
+
+    const GROUND_Y = 265;
+    const GRAVITY = 0.72;
+    const JUMP_FORCE = -13.2;
+
+    let bestScore = safeGetStorage('nexus_gd_best');
+    bestEl.textContent = bestScore;
+
+    const gdState = {
+      running: false,
+      score: 0,
+      speed: 6.2,
+      spawnTimer: 0,
+      gridOffset: 0,
+      player: {
+        x: 110,
+        y: GROUND_Y - 38,
+        size: 38,
+        vy: 0,
+        rotation: 0,
+        grounded: true
+      },
+      obstacles: [],
+      particles: []
+    };
+
+    function showOverlay(title, desc, btnText = 'שחק שוב') {
+      overlayTitleEl.textContent = title;
+      overlayDescEl.textContent = desc;
+      startBtnEl.textContent = btnText;
+      overlayEl.classList.remove('hidden');
+    }
+
+    function hideOverlay() {
+      overlayEl.classList.add('hidden');
+    }
+
+    function resetGame() {
+      gdState.running = false;
+      gdState.score = 0;
+      gdState.speed = 6.2;
+      gdState.spawnTimer = 25;
+      gdState.obstacles = [];
+      gdState.particles = [];
+      gdState.player.y = GROUND_Y - gdState.player.size;
+      gdState.player.vy = 0;
+      gdState.player.rotation = 0;
+      gdState.player.grounded = true;
+      scoreEl.textContent = '0';
+      showOverlay('מוכנים לקפיצה?', 'לחצו על הכפתור, הקישו על Space / חץ למעלה, או לחצו על המסך לקפיצה.', 'התחל משחק');
+      drawScene();
+    }
+
+    function startGame() {
+      gdState.score = 0;
+      gdState.speed = 6.2;
+      gdState.spawnTimer = 20;
+      gdState.obstacles = [];
+      gdState.particles = [];
+      gdState.player.y = GROUND_Y - gdState.player.size;
+      gdState.player.vy = 0;
+      gdState.player.rotation = 0;
+      gdState.player.grounded = true;
+      gdState.running = true;
+      scoreEl.textContent = '0';
+      hideOverlay();
+    }
+
+    function jump() {
+      if (!document.getElementById('games').classList.contains('active')) return;
+      if (activeGameTab !== 'gd') return;
+
+      if (!gdState.running) {
+        if (overlayEl.classList.contains('hidden')) return;
+        startGame();
+        return;
+      }
+
+      if (gdState.player.grounded) {
+        gdState.player.vy = JUMP_FORCE;
+        gdState.player.grounded = false;
+        spawnParticles(gdState.player.x + gdState.player.size / 2, GROUND_Y, '#06b6d4', 8);
+      }
+    }
+
+    function spawnParticles(x, y, color, count) {
+      for (let i = 0; i < count; i++) {
+        gdState.particles.push({
+          x,
+          y,
+          vx: (Math.random() - 0.5) * 6,
+          vy: -Math.random() * 4 - 1,
+          size: Math.random() * 5 + 2,
+          alpha: 1,
+          color
+        });
+      }
+    }
+
+    function spawnObstacle() {
+      const roll = Math.random();
+      if (roll < 0.55) {
+        const count = Math.random() < 0.25 && gdState.score > 12 ? 2 : 1;
+        for (let i = 0; i < count; i++) {
+          gdState.obstacles.push({
+            type: 'spike',
+            x: canvas.width + i * 32,
+            y: GROUND_Y,
+            w: 32,
+            h: 36,
+            passed: false
+          });
+        }
+        gdState.spawnTimer = 68 + Math.random() * 38;
+      } else {
+        const h = Math.random() < 0.5 ? 38 : 54;
+        gdState.obstacles.push({
+          type: 'block',
+          x: canvas.width,
+          y: GROUND_Y - h,
+          w: 36,
+          h,
+          passed: false
+        });
+        gdState.spawnTimer = 74 + Math.random() * 40;
+      }
+    }
+
+    function checkCollision(p, obs) {
+      const pad = 5;
+      const px = p.x + pad;
+      const py = p.y + pad;
+      const pw = p.size - pad * 2;
+      const ph = p.size - pad * 2;
+
+      if (obs.type === 'spike') {
+        const sx1 = obs.x + 6;
+        const sy1 = obs.y - 2;
+        const sx2 = obs.x + obs.w - 6;
+        const sy3 = obs.y - obs.h + 5;
+
+        const spikeLeft = obs.x + 8;
+        const spikeRight = obs.x + obs.w - 8;
+        const spikeTop = obs.y - obs.h + 8;
+        const spikeBottom = obs.y;
+
+        return (
+          px + pw > spikeLeft &&
+          px < spikeRight &&
+          py + ph > spikeTop &&
+          py < spikeBottom &&
+          sy3 < py + ph &&
+          sy1 > py &&
+          sx1 < px + pw &&
+          sx2 > px
+        );
+      } else {
+        return (
+          px + pw > obs.x + 2 &&
+          px < obs.x + obs.w - 2 &&
+          py + ph > obs.y + 2 &&
+          py < obs.y + obs.h
+        );
+      }
+    }
+
+    function gameOver() {
+      gdState.running = false;
+      spawnParticles(
+        gdState.player.x + gdState.player.size / 2,
+        gdState.player.y + gdState.player.size / 2,
+        '#ec4899',
+        18
+      );
+      if (gdState.score > bestScore) {
+        bestScore = gdState.score;
+        safeSetStorage('nexus_gd_best', bestScore);
+        bestEl.textContent = bestScore;
+      }
+      showOverlay(
+        'התנגשת במכשול!',
+        `הניקוד שלך: ${gdState.score} | השיא האישי: ${bestScore}`,
+        'נסו שוב'
+      );
+    }
+
+    function updateGame() {
+      gdState.gridOffset = (gdState.gridOffset + gdState.speed) % 40;
+
+      gdState.particles.forEach((pt) => {
+        pt.x += pt.vx;
+        pt.y += pt.vy;
+        pt.vy += 0.22;
+        pt.alpha -= 0.03;
+      });
+      gdState.particles = gdState.particles.filter((pt) => pt.alpha > 0);
+
+      if (!gdState.running) return;
+
+      gdState.speed = Math.min(11.5, 6.2 + gdState.score * 0.06);
+
+      const p = gdState.player;
+      p.vy += GRAVITY;
+      p.y += p.vy;
+
+      if (!p.grounded) {
+        p.rotation += 0.14;
+      } else {
+        p.rotation = Math.round(p.rotation / (Math.PI / 2)) * (Math.PI / 2);
+      }
+
+      if (p.y >= GROUND_Y - p.size) {
+        p.y = GROUND_Y - p.size;
+        p.vy = 0;
+        p.grounded = true;
+      }
+
+      gdState.spawnTimer--;
+      if (gdState.spawnTimer <= 0) {
+        spawnObstacle();
+      }
+
+      for (let i = gdState.obstacles.length - 1; i >= 0; i--) {
+        const obs = gdState.obstacles[i];
+        obs.x -= gdState.speed;
+
+        if (!obs.passed && obs.x + obs.w < p.x) {
+          obs.passed = true;
+          gdState.score += 1;
+          scoreEl.textContent = gdState.score;
+        }
+
+        if (checkCollision(p, obs)) {
+          gameOver();
+          break;
+        }
+
+        if (obs.x + obs.w < -60) {
+          gdState.obstacles.splice(i, 1);
+        }
+      }
+    }
+
+    function drawScene() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      const bgGrad = ctx.createLinearGradient(0, 0, 0, GROUND_Y);
+      bgGrad.addColorStop(0, '#090e1a');
+      bgGrad.addColorStop(1, '#15102b');
+      ctx.fillStyle = bgGrad;
+      ctx.fillRect(0, 0, canvas.width, GROUND_Y);
+
+      ctx.strokeStyle = 'rgba(124, 58, 237, 0.16)';
+      ctx.lineWidth = 1;
+      for (let x = -gdState.gridOffset; x < canvas.width; x += 40) {
+        ctx.beginPath();
+        ctx.moveTo(x, 0);
+        ctx.lineTo(x, GROUND_Y);
+        ctx.stroke();
+      }
+      for (let y = 40; y < GROUND_Y; y += 40) {
+        ctx.beginPath();
+        ctx.moveTo(0, y);
+        ctx.lineTo(canvas.width, y);
+        ctx.stroke();
+      }
+
+      ctx.fillStyle = '#0d1426';
+      ctx.fillRect(0, GROUND_Y, canvas.width, canvas.height - GROUND_Y);
+
+      ctx.strokeStyle = '#06b6d4';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(0, GROUND_Y);
+      ctx.lineTo(canvas.width, GROUND_Y);
+      ctx.stroke();
+
+      for (const obs of gdState.obstacles) {
+        if (obs.type === 'spike') {
+          ctx.fillStyle = '#ec4899';
+          ctx.strokeStyle = '#fbcfe8';
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(obs.x, obs.y);
+          ctx.lineTo(obs.x + obs.w / 2, obs.y - obs.h);
+          ctx.lineTo(obs.x + obs.w, obs.y);
+          ctx.closePath();
+          ctx.fill();
+          ctx.stroke();
+        } else {
+          ctx.fillStyle = '#7c3aed';
+          ctx.strokeStyle = '#c4b5fd';
+          ctx.lineWidth = 2;
+          ctx.fillRect(obs.x, obs.y, obs.w, obs.h);
+          ctx.strokeRect(obs.x, obs.y, obs.w, obs.h);
+        }
+      }
+
+      const p = gdState.player;
+      ctx.save();
+      ctx.translate(p.x + p.size / 2, p.y + p.size / 2);
+      ctx.rotate(p.rotation);
+      ctx.fillStyle = '#22c55e';
+      ctx.strokeStyle = '#bbf7d0';
+      ctx.lineWidth = 2.5;
+      ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size);
+      ctx.strokeRect(-p.size / 2, -p.size / 2, p.size, p.size);
+
+      ctx.fillStyle = '#070b14';
+      ctx.fillRect(-8, -7, 6, 6);
+      ctx.fillRect(4, -7, 6, 6);
+      ctx.fillRect(-6, 5, 14, 4);
+      ctx.restore();
+
+      for (const pt of gdState.particles) {
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, pt.alpha);
+        ctx.fillStyle = pt.color;
+        ctx.fillRect(pt.x, pt.y, pt.size, pt.size);
+        ctx.restore();
+      }
+    }
+
+    /* ניווט והשהיית משחקים */
+    function pauseAllRunningGames() {
+      clearSongPreviewTimers();
+      if (rcState.running) {
+        rcState.running = false;
+        showRacingOverlay('המרוץ הושהה', 'חזרו לדף המשחקים ובחרו ב"טורבו ניאון" כדי להמשיך.', 'המשך מרוץ');
+      }
+      if (mzState.running) {
+        mzState.running = false;
+        showMazeOverlay('המשימה הושהתה', 'חזרו לדף המשחקים ובחרו ב"מבוך הסכנה" כדי להמשיך.', 'המשך משימה');
+      }
+      if (msState.running) {
+        msState.running = false;
+        showMouseOverlay('המשחק הושהה', 'חזרו לדף המשחקים ובחרו ב"בריחת העכבר" כדי להמשיך.', 'המשך לברוח');
+      }
+      if (pzState.running) {
+        pzState.running = false;
+        showPizzaOverlay('המשחק הושהה', 'חזרו לדף המשחקים ובחרו ב"זוללי הפיצה" כדי להמשיך.', 'המשך אכילה');
+      }
+      if (gdState.running) {
+        gdState.running = false;
+        showOverlay('המשחק הושהה', 'חזרו לדף המשחקים ולחצו התחל כדי להמשיך.', 'המשך משחק');
+      }
+      if (spState.running) {
+        spState.running = false;
+        showSpaceOverlay('הקרב הושהה', 'חזרו לדף המשחקים ולחצו כדי להמשיך.', 'המשך קרב');
+      }
+    }
+
+    function navigateTo(pageId) {
+      document.querySelectorAll('.page-view').forEach((section) => {
+        section.classList.toggle('active', section.id === pageId);
+      });
+
+      document.querySelectorAll('.nav-btn').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.page === pageId);
+      });
+
+      if (pageId !== 'games') {
+        pauseAllRunningGames();
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openGameDirectly(gameKey) {
+      navigateTo('games');
+      selectActiveGame(gameKey, false);
+    }
+
+    function selectActiveGame(gameKey, scrollToArena = false) {
+      if (activeGameTab !== gameKey) {
+        clearSongPreviewTimers();
+        if (activeGameTab === 'racing' && rcState.running) {
+          rcState.running = false;
+          showRacingOverlay('המרוץ הושהה', 'בחרתם משחק אחר. לחצו כדי לשוב לטורבו ניאון.', 'המשך מרוץ');
+        }
+        if (activeGameTab === 'maze' && mzState.running) {
+          mzState.running = false;
+          showMazeOverlay('המשימה הושהתה', 'בחרתם משחק אחר. לחצו כדי לשוב למבוך הסכנה.', 'המשך משימה');
+        }
+        if (activeGameTab === 'mouse' && msState.running) {
+          msState.running = false;
+          showMouseOverlay('המשחק הושהה', 'בחרתם משחק אחר. לחצו כדי לשוב לבריחת העכבר.', 'המשך לברוח');
+        }
+        if (activeGameTab === 'pizza' && pzState.running) {
+          pzState.running = false;
+          showPizzaOverlay('המשחק הושהה', 'בחרתם משחק אחר. לחצו כדי לשוב לזוללי הפיצה.', 'המשך אכילה');
+        }
+        if (activeGameTab === 'gd' && gdState.running) {
+          gdState.running = false;
+          showOverlay('המשחק הושהה', 'בחרתם משחק אחר. לחצו התחל כדי לשוב לגאומטרי דש.', 'המשך משחק');
+        }
+        if (activeGameTab === 'space' && spState.running) {
+          spState.running = false;
+          showSpaceOverlay('הקרב הושהה', 'בחרתם משחק אחר. לחצו כדי לשוב לקרב החלל.', 'המשך קרב');
+        }
+      }
+
+      activeGameTab = gameKey;
+
+      document.getElementById('tab-btn-racing').classList.toggle('active', gameKey === 'racing');
+      document.getElementById('tab-btn-maze').classList.toggle('active', gameKey === 'maze');
+      document.getElementById('tab-btn-piano').classList.toggle('active', gameKey === 'piano');
+      document.getElementById('tab-btn-mouse').classList.toggle('active', gameKey === 'mouse');
+      document.getElementById('tab-btn-pizza').classList.toggle('active', gameKey === 'pizza');
+      document.getElementById('tab-btn-space').classList.toggle('active', gameKey === 'space');
+      document.getElementById('tab-btn-gd').classList.toggle('active', gameKey === 'gd');
+
+      document.getElementById('panel-racing').classList.toggle('active', gameKey === 'racing');
+      document.getElementById('panel-maze').classList.toggle('active', gameKey === 'maze');
+      document.getElementById('panel-piano').classList.toggle('active', gameKey === 'piano');
+      document.getElementById('panel-mouse').classList.toggle('active', gameKey === 'mouse');
+      document.getElementById('panel-pizza').classList.toggle('active', gameKey === 'pizza');
+      document.getElementById('panel-space').classList.toggle('active', gameKey === 'space');
+      document.getElementById('panel-gd').classList.toggle('active', gameKey === 'gd');
+
+      if (scrollToArena) {
+        document.getElementById('game-arena-anchor').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    function filterGames(category, clickedBtn) {
+      document.querySelectorAll('.filter-btn').forEach((btn) => {
+        btn.classList.remove('active');
+      });
+      if (clickedBtn) clickedBtn.classList.add('active');
+
+      document.querySelectorAll('.game-item').forEach((item) => {
+        const matches = category === 'all' || item.dataset.category === category;
+        item.style.display = matches ? 'block' : 'none';
+      });
+    }
+
+    function handleContactSubmit(event) {
+      event.preventDefault();
+      const msgBox = document.getElementById('form-success');
+      msgBox.style.display = 'block';
+      event.target.reset();
+    }
+
+    /* לולאה ראשית משותפת למשחקי ה-Canvas */
+    function mainLoop() {
+      updateRacingGame();
+      drawRacingScene();
+
+      updateMazeGame();
+      drawMazeScene();
+
+      updateMouseGame();
+      drawMouseScene();
+
+      updatePizzaGame();
+      drawPizzaScene();
+
+      updateSpaceGame();
+      drawSpaceScene();
+
+      updateGame();
+      drawScene();
+
+      requestAnimationFrame(mainLoop);
+    }
+
+    /* ניהול מקלדת לכל המשחקים */
+    window.addEventListener('keydown', (e) => {
+      const gamesActive = document.getElementById('games').classList.contains('active');
+      if (!gamesActive) return;
+      if (e.target && ['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target.tagName)) return;
+
+      if (activeGameTab === 'racing') {
+        if (['ArrowLeft', 'ArrowRight', 'ArrowUp', 'KeyW', 'KeyA', 'KeyD', 'Space'].includes(e.code)) {
+          e.preventDefault();
+        }
+        if (!e.repeat) {
+          if (e.code === 'ArrowLeft' || e.code === 'KeyA') shiftRacingLane(-1);
+          if (e.code === 'ArrowRight' || e.code === 'KeyD') shiftRacingLane(1);
+        }
+        if (e.code === 'ArrowUp' || e.code === 'KeyW') keys.up = true;
+        if (e.code === 'Space') keys.shoot = true;
+      } else if (activeGameTab === 'maze') {
+        if (['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'KeyW', 'KeyA', 'KeyS', 'KeyD', 'Space'].includes(e.code)) {
+          e.preventDefault();
+        }
+        if (e.code === 'ArrowLeft' || e.code === 'KeyA') keys.left = true;
+        if (e.code === 'ArrowRight' || e.code === 'KeyD') keys.right = true;
+        if (e.code === 'ArrowUp' || e.code === 'KeyW') keys.up = true;
+        if (e.code === 'ArrowDown' || e.code === 'KeyS') keys.down = true;
+        if (e.code === 'Space') keys.shoot = true;
+      } else if (activeGameTab === 'piano') {
+        if (e.repeat) return;
+        const matchedNote = PIANO_NOTES.find((n) => n.keyCode === e.code);
+        if (matchedNote) {
+          e.preventDefault();
+          triggerPianoNote(matchedNote.id);
+        }
+      } else if (activeGameTab === 'mouse') {
+        if (['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'KeyW', 'KeyA', 'KeyS', 'KeyD'].includes(e.code)) {
+          e.preventDefault();
+        }
+        if (e.code === 'ArrowLeft' || e.code === 'KeyA') keys.left = true;
+        if (e.code === 'ArrowRight' || e.code === 'KeyD') keys.right = true;
+        if (e.code === 'ArrowUp' || e.code === 'KeyW') keys.up = true;
+        if (e.code === 'ArrowDown' || e.code === 'KeyS') keys.down = true;
+      } else if (activeGameTab === 'pizza') {
+        if (e.code === 'ArrowLeft' || e.code === 'KeyA') {
+          e.preventDefault();
+          keys.left = true;
+        }
+        if (e.code === 'ArrowRight' || e.code === 'KeyD') {
+          e.preventDefault();
+          keys.right = true;
+        }
+      } else if (activeGameTab === 'gd') {
+        if (e.code === 'Space' || e.code === 'ArrowUp') {
+          e.preventDefault();
+          jump();
+        }
+      } else if (activeGameTab === 'space') {
+        if (e.code === 'ArrowLeft' || e.code === 'KeyA') {
+          e.preventDefault();
+          keys.left = true;
+        }
+        if (e.code === 'ArrowRight' || e.code === 'KeyD') {
+          e.preventDefault();
+          keys.right = true;
+        }
+        if (e.code === 'Space') {
+          e.preventDefault();
+          keys.shoot = true;
+        }
+      }
+    });
+
+    window.addEventListener('keyup', (e) => {
+      if (e.code === 'ArrowLeft' || e.code === 'KeyA') keys.left = false;
+      if (e.code === 'ArrowRight' || e.code === 'KeyD') keys.right = false;
+      if (e.code === 'ArrowUp' || e.code === 'KeyW') keys.up = false;
+      if (e.code === 'ArrowDown' || e.code === 'KeyS') keys.down = false;
+      if (e.code === 'Space') keys.shoot = false;
+    });
+
+    document.getElementById('gd-wrap').addEventListener('pointerdown', (e) => {
+      if (e.target.closest('button')) return;
+      jump();
+    });
+
+    updateRacingHud();
+    drawRacingScene();
+    buildMazeLevel(1);
+    drawMazeScene();
+    buildPianoKeyboard();
+    initMouseEntities();
+    drawMouseScene();
+    drawPizzaScene();
+    drawSpaceScene();
+    drawScene();
+    mainLoop();
+  </script>
+</body>
+</html>
